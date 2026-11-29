@@ -706,6 +706,24 @@ a.status-badge:hover { color: var(--text); border-color: rgb(var(--xp-rgb) / 0.4
 .noscript { padding-top: 80px; padding-bottom: 80px; color: var(--text-2); }
 .noscript a { color: var(--accent-hover); }
 
+/* plain HTML version of the content (tools/prerender.mjs), for search engines and visitors without JavaScript;
+   hidden while script.js builds the full version */
+.js [data-prerender] { display: none; }
+.static-content { max-width: 760px; color: var(--text-2); line-height: 1.65; }
+.static-content > li + li { margin-top: 32px; }
+.static-content p, .static-content figure, .static-content table, .static-content dl,
+.static-content blockquote, .static-content ul ul, .static-content ol, .static-content div ul { margin-top: .8em; }
+.static-content h2 { margin-top: 48px; color: var(--text); font-size: 1.5rem; }
+.static-content h3 { margin-top: 24px; color: var(--text); font-size: 1.1rem; }
+.static-content > li > h3 { margin-top: 0; }
+.static-content h4 { margin-top: 24px; color: var(--text); font-size: 1rem; }
+.static-content ul > li { list-style: disc; margin-left: 1.2em; }
+.static-content ol > li { list-style: decimal; margin-left: 1.2em; }
+.static-content a { color: var(--accent-hover); }
+.static-content img { max-width: 100%; height: auto; }
+.static-content th, .static-content td { padding: 6px 10px 6px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.static-content dt { color: var(--text); }
+
 /* ---------- PDF dialog ---------- */
 .pdf-dialog {
   width: min(1000px, 94vw); height: 92vh; max-width: none; max-height: none;

@@ -1667,6 +1667,8 @@
   }
 
   /* ---------- init ---------- */
+  // Plain HTML version of the content (tools/prerender.mjs) for crawlers and no-JS visitors; replaced by the full one
+  document.querySelectorAll("[data-prerender]").forEach((node) => node.remove());
   renderProfile();
   const caseStudyKey = document.body.dataset.caseStudy;
   if (caseStudyKey) renderCaseStudy(caseStudies[caseStudyKey]);

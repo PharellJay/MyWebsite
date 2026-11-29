@@ -25,7 +25,7 @@ It shows my projects, scientific work, tech stack, education and contact links i
 - **Copy-to-clipboard email**: the email address in the Contact section is copied with a click.
 - **Responsive and accessible**: works on phones, supports keyboard use and respects `prefers-reduced-motion`.
 - **Link previews**: Open Graph tags and a preview image for nice previews on LinkedIn, WhatsApp and others.
-- **Search-friendly**: structured data (schema.org `Person`), a canonical URL, a sitemap and the main text directly in the HTML.
+- **Search-friendly**: every project, paper and case study is also written into the HTML as plain text, with structured data (schema.org `ProfilePage`, `Person`, `Article`, breadcrumbs), so search engines and AI crawlers that don't run JavaScript see the full content. Plus canonical URLs, a sitemap, per-page link preview images and a `noindex` 404 page.
 
 ## Project structure
 
@@ -40,6 +40,8 @@ MyWebsite/
 ├── favicon.svg, favicon.ico, apple-touch-icon.png   # Pixel </> icon for browser tabs and home screens
 ├── og-image.png # Link preview image (1200 × 630)
 ├── sitemap.xml, robots.txt   # For search engines
+├── 404.html     # Page for missing URLs (GitHub Pages serves it automatically)
+├── tools/prerender.mjs   # Writes data.js into the HTML as plain text + structured data
 ├── projects/    # Case-study pages (frame only; content from CASE_STUDIES in data.js)
 ├── assets/      # Project pictures and case-study images and PDFs
 └── papers/      # PDFs of scientific works, linked from data.js
@@ -86,6 +88,12 @@ Example of a new project:
 ```
 
 To add a paper, put the PDF into `papers/` (simple file name, no spaces or umlauts) and reference it via `pdf: "papers/your-file.pdf"`.
+
+After editing `data.js`, run the prerender script so the plain HTML copy and the structured data stay in sync (needs only Node.js, nothing to install):
+
+```bash
+node tools/prerender.mjs
+```
 
 > **Tip:** after editing a file, bump the `?v=` numbers in `index.html` so browsers load the new version instead of a cached one.
 
