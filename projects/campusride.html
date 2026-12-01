@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.add("js");</script>
+  <title>CampusRide · Case study · Pharell Jay Jeyakumar</title>
+  <meta name="description" content="Case study: CampusRide, a carpooling app for students and staff, taken by a team of three from an idea card to a scope statement, a product backlog of 66 user stories, 10 scenarios and clickable mock-ups.">
+  <meta name="author" content="Pharell Jay Jeyakumar">
+  <link rel="canonical" href="https://pharelljay.me/projects/campusride.html">
+  <!-- Link previews (LinkedIn, WhatsApp, ...) -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://pharelljay.me/projects/campusride.html">
+  <meta property="og:site_name" content="Pharell Jay Jeyakumar">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="CampusRide · Case study">
+  <meta property="og:description" content="From an idea card to clickable mock-ups: the requirements phase of a carpooling app for students, with scope statement, product backlog and 10 usage scenarios.">
+  <meta property="og:image" content="https://pharelljay.me/assets/campusride/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The CampusRide prototype: scenario list, a phone with the ride search, and the scenario description">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Structured data (article, breadcrumb). Generated from data.js by tools/prerender.mjs; don't edit by hand. -->
+  <!-- prerender:jsonld -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://pharelljay.me/projects/campusride.html#article",
+      "headline": "CampusRide: Software Engineering case study",
+      "description": "A team project in which we took an app idea through the requirements phase: from a scope statement and a product backlog of 66 user stories to 10 usage scenarios and clickable mock-ups of 53 screens. It is a design prototype, not a released app.",
+      "url": "https://pharelljay.me/projects/campusride.html",
+      "mainEntityOfPage": "https://pharelljay.me/projects/campusride.html",
+      "inLanguage": "en",
+      "image": "https://pharelljay.me/assets/campusride/prototype-search-results.webp",
+      "datePublished": "2026-12-01",
+      "dateModified": "2026-12-01",
+      "author": {
+        "@id": "https://pharelljay.me/#person"
+      },
+      "publisher": {
+        "@id": "https://pharelljay.me/#person"
+      },
+      "about": {
+        "@type": "CreativeWork",
+        "name": "CampusRide – clickable mock-ups",
+        "genre": "Interactive prototype of a carpooling app",
+        "url": "https://campusride.pharelljay.me",
+        "description": "Many students drive to campus alone, while others drive the same route with empty seats. CampusRide matches drivers and passengers of one university by route and lecture times.",
+        "sameAs": [
+          "https://github.com/PharellJay/CampusRide"
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Pharell Jay Jeyakumar",
+          "item": "https://pharelljay.me/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Coursework",
+          "item": "https://pharelljay.me/#coursework"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CampusRide",
+          "item": "https://pharelljay.me/projects/campusride.html"
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://pharelljay.me/#person",
+      "name": "Pharell Jay Jeyakumar",
+      "url": "https://pharelljay.me/",
+      "sameAs": [
+        "https://github.com/PharellJay",
+        "https://www.linkedin.com/in/pharell-jay-jeyakumar/"
+      ]
+    }
+  ]
+}
+</script>
+<!-- /prerender:jsonld -->
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <meta name="theme-color" content="#09090b">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" href="https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="stylesheet" href="../styles.css?v=52">
+</head>
+<!-- data-case-study: which entry of CASE_STUDIES (data.js) this page shows · data-root: path back to the site root -->
+<body class="case-page" data-case-study="campusride" data-root="../">
+  <header class="topbar" id="top">
+    <div class="topbar-inner">
+      <a href="../" class="brand" aria-label="Pharell Jay Jeyakumar, home"><svg class="brand-mark" viewBox="0 0 18 12" shape-rendering="crispEdges" aria-hidden="true"><path class="bm-l" d="M3 2h1v1h-1zM4 2h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1z"/><path class="bm-s" d="M10 0h1v1h-1zM11 0h1v1h-1zM10 1h1v1h-1zM11 1h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM5 11h1v1h-1zM6 11h1v1h-1z"/><path class="bm-r" d="M13 2h1v1h-1zM14 2h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM16 6h1v1h-1zM17 6h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1z"/></svg><span class="brand-name" id="brand-name">Pharell Jay Jeyakumar</span></a>
+      <!-- One link per phase of the case study (script.js) -->
+      <nav aria-label="Case study sections" id="nav"></nav>
+      <div class="topbar-end">
+        <a href="../#coursework" aria-label="All coursework"><span aria-hidden="true">←</span><span class="back-text"> All coursework</span></a>
+      </div>
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+        <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"><span id="progress-fill"></span></div>
+  </header>
+
+  <main id="case-study">
+    <noscript>
+      <div class="wrap noscript">
+        <p>CampusRide: clickable mock-ups of a carpooling app for students and staff. Without JavaScript you see a plain version of this case study;
+          you can also <a href="https://campusride.pharelljay.me">try the prototype</a> or read about it on
+          <a href="https://github.com/PharellJay/CampusRide">GitHub</a>.</p>
+      </div>
+    </noscript>
+    <section class="hero case-hero">
+      <div class="wrap hero-inner">
+        <div class="hero-main">
+          <!-- Filled from CASE_STUDIES in data.js -->
+          <p class="lvl case-label" id="cs-label">Case study</p>
+          <h1 id="cs-title">CampusRide</h1>
+          <p class="tagline" id="cs-pitch"></p>
+          <p class="intro" id="cs-intro"></p>
+          <dl class="case-facts" id="cs-facts"></dl>
+          <div class="cta-row" id="cs-actions"></div>
+        </div>
+        <div class="voxel-slot" data-shape="paper" data-cycle="cloud paper database computer" aria-hidden="true">
+          <div class="voxel" id="voxel"></div>
+        </div>
+        <!-- Screenshot in a browser frame (CASE_STUDIES.screenshot) -->
+        <figure class="case-shot" id="cs-shot"></figure>
+      </div>
+    </section>
+    <!-- Plain HTML version of the case study for search engines and visitors without JavaScript.
+         Generated from data.js by tools/prerender.mjs; script.js replaces it with the full version. -->
+    <!-- prerender:case-study -->
+<section class="section" data-prerender><div class="wrap static-content"><p>Many students drive to campus alone, while others drive the same route with empty seats. CampusRide matches drivers and passengers of one university by route and lecture times.</p><p>A team project in which we took an app idea through the requirements phase: from a scope statement and a product backlog of 66 user stories to 10 usage scenarios and clickable mock-ups of 53 screens. It is a design prototype, not a released app.</p><dl><dt>Role</dt><dd>Idea owner and Product Owner, part of a 3-person team</dd><dt>Course</dt><dd>GSE1, Software Engineering (SEB), Hochschule Heilbronn – TechCampus Sontheim, winter term 2026/27</dd><dt>Deliverables</dt><dd>Scope statement · product backlog · scenarios · clickable mock-ups</dd><dt>Built with</dt><dd>HTML · CSS · JavaScript · no framework</dd></dl><p><a href="https://campusride.pharelljay.me">Try the prototype</a> · <a href="https://github.com/PharellJay/CampusRide">Source code on GitHub</a></p><h2>The challenge</h2><p>How can students and staff who drive the same way to campus share the ride, and only with people from their own university?</p><h2>Idea</h2><p>It started as one card on the course's idea board.</p><p>At the start of the project every student pinned an app idea to a shared TaskCards board: a short description, the main features and the value it brings. My card was CampusRide. Our team of three chose it for the project, and as the idea owner I took the role of Product Owner.</p><blockquote><p><strong>The idea card:</strong> CampusRide is a mobile app that helps students and staff share rides to the university. Many students commute from villages with poor public transport and drive alone, while others drive the same route with empty seats. CampusRide matches drivers and passengers by route and lecture times, so they save money and reduce CO₂. Only university members can sign up.</p></blockquote><h4>Main features on the card</h4><ul><li><strong>Offer &amp; find rides</strong>: Drivers post rides with route, time, free seats and price; passengers search by start, campus and arrival time. One-time or weekly.</li><li><strong>Matching</strong>: A timetable import suggests rides that fit your lectures; filters such as non-smoking or women-only.</li><li><strong>Booking &amp; chat</strong>: Request a seat, the driver accepts or declines; in-app chat and push notifications.</li><li><strong>Safety</strong>: Sign-up with a university email address and ratings after each ride.</li></ul><h4>Value &amp; impact</h4><ol><li>Cheaper commuting</li><li>Fewer cars on campus</li><li>Less CO₂</li></ol><h2>Scope <small>(Part 1 · Nov 2026)</small></h2><p>Before writing a single user story, we pinned down what CampusRide is, who has a stake in it and what it is not.</p><h4>The name</h4><p>CampusRide says in two words what the app does: rides to and from campus. It reads the same in German and English and makes clear that the app is limited to the university community rather than general carpooling. The tagline “Share the way to uni.” stresses that every ride splits the costs.</p><blockquote><p><strong>Project goal:</strong> A mobile app (Release 1) with which a verified university member can offer a ride to campus, and another member can find it, request a seat and receive a confirmation from the driver.</p></blockquote><h4>The scope statement</h4><ul><li>14 stakeholder groups</li><li>9 deliverables</li><li>9 constraints &amp; risks</li><li>8 assumptions</li></ul><h4>Assumptions that could change the plan</h4><ul><li><strong>Timetables export as iCal</strong>: If the university's timetable system can't export .ics files, timetable matching needs a custom import and moves to a later release.</li><li><strong>Enough drivers join</strong>: The app only works with enough rides (target: 50 per week at one campus). Otherwise passengers find nothing and leave.</li><li><strong>Prices are capped, payment happens outside the app</strong>: Drivers may only share their costs, so prices are capped at €0.15 per km. If a legal check asks for less, or for in-app payment, the backlog changes.</li></ul><h4>Deliberately left out</h4><p>To keep Release 1 small, the scope statement excludes, among others:</p><ol><li>in-app payment (kept as an epic for a later release)</li><li>rides that don't start or end at a campus</li><li>real-time GPS tracking and navigation during the ride</li><li>insurance, commercial drivers and taxis</li><li>members of other universities, tablet and web apps</li></ol><h2>Backlog <small>(Part 1 · Nov 2026)</small></h2><p>The initial product backlog: 81 items on three levels, every one with acceptance criteria.</p><h4>Structure</h4><ol><li>3 themes</li><li>12 epics</li><li>66 user stories</li><li>Given / When / Then</li></ol><ul><li>32 Must: Release 1 (MVP)</li><li>34 Should: the release after</li><li>1–3 complexity per story</li></ul><blockquote><p><strong>Example: US-01:</strong> As a new user, I want to register with my university email address so that only university members can join.</p></blockquote><h4>Its acceptance criteria</h4><table><thead><tr><th>Given</th><th>When</th><th>Then</th></tr></thead><tbody><tr><td>an email address with an allowed university domain and a password with at least 8 characters</td><td>I register</td><td>my account is created and stays inactive until I verify my address</td></tr><tr><td>an email address with any other domain</td><td>I register</td><td>registration is rejected and I am told that a university address is required</td></tr><tr><td>the email address is already registered</td><td>I register</td><td>registration is rejected and I am told that an account already exists</td></tr></tbody></table><h4>How the backlog took shape</h4><ol><li><strong>First draft: 95 items</strong>: 4 themes, 12 epics and 79 user stories, prioritised with Must, Should and Could, including a fourth theme on sustainable commuting with an epic for impact statistics.</li><li><strong>Cut to what the releases need: 74 items</strong>: The Could stories and the sustainability theme were dropped; CO₂ and savings statistics moved to the list of later releases. What remained: 3 themes, 11 epics and 60 stories, each Must or Should.</li><li><strong>Criteria as business rules, not screens</strong>: The acceptance criteria were rewritten without forms, button labels or exact messages. “Then I see ‘An account with this email already exists’” became “Then registration is rejected and I am told that an account already exists”, so the solution stays open for the team.</li><li><strong>Team review: 81 items</strong>: The review with the team added six stories, such as automatic seat confirmation, an emergency call during the ride and automatic timetable updates, and in-app payment as epic E-12.</li></ol><h4>From idea card to user stories</h4><table><thead><tr><th>Feature on the idea card</th><th>Covered by</th></tr></thead><tbody><tr><td>Drivers post rides with route, time, free seats and price</td><td>US-14, US-15, US-16, US-17</td></tr><tr><td>Passengers search by start location, campus and arrival time</td><td>US-25, US-26, US-27</td></tr><tr><td>One-time or weekly rides</td><td>US-14, US-18, US-21, US-36</td></tr><tr><td>Timetable import suggests rides that fit your lectures</td><td>US-40, US-42, US-43</td></tr><tr><td>Filters (non-smoking, women-only)</td><td>US-09, US-23, US-28, US-29</td></tr><tr><td>Request a seat; the driver accepts or declines</td><td>US-32, US-33, US-34, US-35</td></tr><tr><td>In-app chat and push notifications</td><td>US-45, US-46, US-47, US-52</td></tr><tr><td>Sign-up with a university email address</td><td>US-01, US-02</td></tr><tr><td>Ratings after each ride</td><td>US-53, US-54, US-55</td></tr><tr><td>Value &amp; impact: cheaper commuting, less CO₂</td><td>US-14, US-16</td></tr></tbody></table><h2>Scenarios <small>(Part 2 · Dec 2026)</small></h2><p>Ten usage scenarios show the backlog in action, each told from the view of one person.</p><h4>The people in the scenarios</h4><ul><li><strong>Passenger</strong>: First-semester student from Bad Rappenau who rides along as a passenger. Appears in six of the ten scenarios.</li><li><strong>Driver</strong>: Student from Sinsheim who drives to campus and has free seats.</li><li><strong>Staff driver</strong>: Lab engineer at the university who offers a weekly ride for the whole semester.</li><li><strong>Passenger</strong>: Student from Neckarsulm who looks for women-only, non-smoking rides.</li></ul><h4>The ten scenarios</h4><ol><li>Sign up with a university email address</li><li>Offer a one-time ride to campus</li><li>Find a ride and request a seat</li><li>Accept a seat request</li><li>Get the confirmation and agree on the meeting point</li><li>Offer a weekly ride for the semester</li><li>Import the timetable and get matching rides</li><li>Filter for women-only and non-smoking rides</li><li>Rate the driver after the ride</li><li>Driver cancels, passenger finds another ride</li></ol><p>Each scenario names its actor, goal and the user stories it covers, and lists the steps; the steps where the system shows a page point to a screen. Together, the scenarios cover every main feature of the idea card.</p><h2>Mock-ups <small>(Part 2 · Dec 2026)</small></h2><p>A landing page and one set of high-fidelity mobile screens per scenario: 53 screens in all.</p><p>The screens are not drawn in a design tool but built in HTML and CSS from one shared set of components: ride cards, buttons, the tab bar, the profile header. That keeps all 53 screens consistent, and one source produces both the clickable prototype and the printed storyboard.</p><h4>A few of the screens</h4><p>Landing page, ride details, ride suggestions from the timetable and the search filters. Click a screen to open it in the prototype.</p><ul><li>Landing page: “Share the way to uni.”, a map from your village to campus, three benefits and sign-up with a university email</li><li>Ride details: route from Sinsheim via Bad Rappenau to Campus Sontheim, price €3.00, 3 free seats and the driver Jonas W.</li><li>Suggestions based on the timetable: a ride that arrives 25 minutes before the first lecture, and one for the way home</li><li>Search results with the filters non-smoking and women-only switched on</li></ul><h2>Prototype <small>(Dec 2026)</small></h2><p>All scenarios clickable in the browser, with no account and nothing to install.</p><h4>How it works</h4><ol><li>Pick a scenario</li><li>Tap the orange element</li><li>Read what happens</li><li>See the user stories</li></ol><p>On the left you choose the landing page or one of the ten scenarios. In the middle, the element to tap next is marked in orange on the phone (the arrow keys work too). On the right you see what happens on the current screen, the next user action and the user stories the scenario covers. Every screen has its own link, so a reviewer can jump straight to it.</p><h2>Key decisions</h2><h3>Stories describe needs, not screens</h3><p>User stories and acceptance criteria don't prescribe screens, labels or technology, so the solution stays open for discussion with the team.</p><h3>Payment stays an epic</h3><p>In-app payment is still too vague to split into stories, so it remains epic E-12 until a provider and refund rules are agreed.</p><h3>A price cap from the law</h3><p>Under the German Passenger Transport Act drivers may only share their costs, so the app suggests €0.08 per km and rejects prices above €0.15 per km.</p><h3>Only Must and Should</h3><p>Must means Release 1, Should the release after. The Could items of the first draft were dropped to keep the backlog focused.</p><h3>Mock-ups in code</h3><p>Building the screens in HTML and CSS gave one source for the clickable prototype and the storyboard PDF.</p><h3>The same people in every scenario</h3><p>Four recurring people instead of a new name per scenario, so the scenarios read as one story and fit together.</p><p><a href="../#coursework">All coursework</a></p></div></section>
+<!-- /prerender:case-study -->
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p>© <span id="year"></span> <span id="footer-name">Pharell Jay Jeyakumar</span></p>
+      <div class="footer-links">
+        <a href="../imprint.html">Imprint</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PDF viewer (used by figures that open a PDF) -->
+  <dialog class="pdf-dialog" id="pdf-dialog" aria-labelledby="pdf-title">
+    <div class="pdf-header">
+      <p id="pdf-title"></p>
+      <div class="pdf-actions">
+        <a class="btn" id="pdf-open" target="_blank" rel="noopener">Open in new tab</a>
+        <button type="button" class="btn" id="pdf-close">Close</button>
+      </div>
+    </div>
+    <iframe id="pdf-frame" title="PDF document"></iframe>
+  </dialog>
+
+  <script src="../data.js?v=42"></script>
+  <script src="../script.js?v=52"></script>
+</body>
+</html>

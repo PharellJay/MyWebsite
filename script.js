@@ -31,7 +31,10 @@
 
   // Data blocks from data.js (missing blocks fall back to empty values)
   const profile = typeof PROFILE !== "undefined" ? PROFILE : {};
-  const projects = typeof PROJECTS !== "undefined" ? PROJECTS : [];
+  const allProjects = typeof PROJECTS !== "undefined" ? PROJECTS : [];
+  // Coursework at Hochschule Heilbronn (coursework: true) gets its own section instead of being listed under Projects
+  const projects = allProjects.filter((p) => !p.coursework);
+  const uniProjects = allProjects.filter((p) => p.coursework);
   const papers = typeof PAPERS !== "undefined" ? PAPERS : [];
   const about = typeof ABOUT !== "undefined" ? ABOUT : {};
   const stack = typeof TECH_STACK !== "undefined" ? TECH_STACK : [];
@@ -164,7 +167,7 @@
   function projectLinks(p) {
     const actions = el("div", { class: "project-actions" });
     if (p.caseStudy) {
-      if (p.demo) actions.append(el("a", { href: p.demo, target: "_blank", rel: "noopener", class: "btn btn-primary" }, "Play live"));
+      if (p.demo) actions.append(el("a", { href: p.demo, target: "_blank", rel: "noopener", class: "btn btn-primary" }, p.demoLabel || "Play live"));
       actions.append(el("a", { href: asset(p.caseStudy), class: `btn${p.demo ? "" : " btn-primary"}` }, "Read case study"));
       // The code as a GitHub icon button, so the three buttons fit in one row
       if (p.repo) actions.append(el("a", { href: p.repo, target: "_blank", rel: "noopener", class: "chip chip-icon", "aria-label": "View code on GitHub", title: "View code on GitHub" }, icon("github")));
@@ -370,12 +373,16 @@
   // seconds (the active dot fills up meanwhile) and pauses while hovered, focused, touched or off screen.
   // Swipe sideways, use the arrows or dots, or the arrow keys to switch by hand. With reduced motion there
   // is no autoplay (the fill animation is switched off, and its end is what moves the carousel on).
+  // (total = null: a standalone card, e.g. under Coursework, not part of a carousel)
   function renderSlide(p, i, total) {
-    return el("article", { class: "slide", role: "group", "aria-roledescription": "slide", "aria-label": `${i + 1} of ${total}: ${p.title}` },
+    const attrs = total == null ? { "aria-label": p.title }
+      : { role: "group", "aria-roledescription": "slide", "aria-label": `${i + 1} of ${total}: ${p.title}` };
+    const label = p.course || p.category;
+    return el("article", { class: "slide", ...attrs },
       el("div", { class: "slide-visual" }, projectVisual(p)),
       el("div", { class: "slide-body" },
         el("div", { class: "slide-tags" },
-          p.category ? el("span", { class: "quest-label" }, p.category) : null,
+          label ? el("span", { class: "quest-label" }, label) : null,
           statusBadge(p),
           p.badge ? el("span", { class: "badge-chip" }, p.badge) : null),
         el("h3", { class: "slide-title" }, projectTitle(p)),
@@ -930,7 +937,7 @@
         return;
       }
 
-      // 1–6: jump to that section, like the numbers above the section titles
+      // 1–7: jump to that section, like the numbers above the section titles
       const level = Number(e.key);
       if (!Number.isInteger(level) || level < 1 || level > levels.length) return;
       const target = $(levels[level - 1].hash);
@@ -1486,7 +1493,14 @@
     ...items.map((s) => el("div", { class: "cs-stat" }, el("dt", {}, s.label), el("dd", {}, s.value))));
 
   // Image that opens its PDF: in the PDF viewer on large screens, in the browser's own viewer on phones
-  function pdfFigure(src, pdf, alt, title, className) {
+  // Without a PDF it is a plain image, linked to href (e.g. that screen in the live prototype) if there is one
+  function pdfFigure(src, pdf, alt, title, className, href) {
+    const img = el("img", { src: asset(src), alt, loading: "lazy" });
+    if (!pdf) {
+      return href
+        ? el("a", { class: className, href: asset(href), target: "_blank", rel: "noopener" }, img, el("span", { class: "cs-open" }, "Open ↗"))
+        : el("div", { class: className }, img);
+    }
     const link = el("a", { class: className, href: asset(pdf), target: "_blank", rel: "noopener" },
       el("img", { src: asset(src), alt, loading: "lazy" }),
       el("span", { class: "cs-open" }, "Open PDF ↗"));
@@ -1528,10 +1542,10 @@
         el("span", { class: "cs-step-n", "aria-hidden": "true" }, pad(i + 1)),
         el("div", {}, el("h4", {}, s.title), el("p", {}, s.text)))))],
     figure: (b) => [
-      pdfFigure(b.src, b.pdf, b.alt, b.title, "cs-figure"),
+      pdfFigure(b.src, b.pdf, b.alt, b.title, "cs-figure", b.href),
       b.caption ? el("p", { class: "cs-caption" }, b.caption) : null],
     gallery: (b) => [
-      el("div", { class: "cs-gallery" }, ...b.items.map((it) => pdfFigure(it.src, b.pdf, it.alt, b.title, "cs-figure cs-page"))),
+      el("div", { class: "cs-gallery" }, ...b.items.map((it) => pdfFigure(it.src, b.pdf, it.alt, b.title, "cs-figure cs-page", it.href))),
       b.caption ? el("p", { class: "cs-caption" }, b.caption) : null],
     table: (b) => [csTable(b)],
   };
@@ -1594,7 +1608,7 @@
     if (cs.facts?.length) facts.append(...cs.facts.flatMap(([label, value]) => [el("dt", {}, label), el("dd", {}, value)]));
     else facts.remove();
     const actions = $("#cs-actions");
-    if (cs.live) actions.append(el("a", { class: "btn btn-primary btn-start", href: cs.live, target: "_blank", rel: "noopener" }, "▶ Play live"));
+    if (cs.live) actions.append(el("a", { class: "btn btn-primary btn-start", href: cs.live, target: "_blank", rel: "noopener" }, `▶ ${cs.liveLabel || "Play live"}`));
     if (cs.repo) actions.append(el("a", { class: "chip", href: cs.repo, target: "_blank", rel: "noopener" }, icon("github"), el("span", {}, "View code")));
 
     // Screenshot of the project in a small browser frame (address bar shows the live URL)
@@ -1606,7 +1620,7 @@
       const host = cs.live ? cs.live.replace(/^https?:\/\//, "").replace(/\/$/, "") : "";
       shot.append(
         el("div", { class: "case-shot-bar", "aria-hidden": "true" }, el("span", { class: "case-shot-dots" }), host ? el("span", { class: "case-shot-url" }, host) : null),
-        cs.live ? el("a", { href: cs.live, target: "_blank", rel: "noopener", "aria-label": `Play ${cs.title} live` }, img) : img);
+        cs.live ? el("a", { href: cs.live, target: "_blank", rel: "noopener", "aria-label": cs.liveLabel ? `${cs.liveLabel}: ${cs.title}` : `Play ${cs.title} live` }, img) : img);
     } else shot.remove();
 
     // Top-bar navigation: one link per phase, then decisions and outlook
@@ -1631,14 +1645,17 @@
 
     const noteCards = (items) => el("ul", { class: "cs-notes" }, ...items.map((d) =>
       el("li", { class: "cs-note" }, el("h4", { class: "rule-head" }, d.title), el("p", {}, d.text))));
+    // "Try it yourself" and "back" buttons at the end of the last section (the outlook, else the decisions)
+    const cta = el("div", { class: "cta-row" });
+    if (cs.live) cta.append(el("a", { class: "btn btn-primary btn-start", href: cs.live, target: "_blank", rel: "noopener" }, `▶ ${cs.liveLabel || "Play it yourself"}`));
+    const uni = cs.section === "coursework";
+    cta.append(el("a", { class: "btn btn-start", href: `${root || "./"}#${uni ? "coursework" : "projects"}` }, uni ? "← All coursework" : "← All projects"));
+    const hasNext = Boolean(cs.next?.length);
     if (cs.decisions?.length) {
       main.append(csSection({ id: "decisions", label: "Behind the build", title: "Key decisions", meta: `${cs.decisions.length} of many`, shape: "braces" },
-        noteCards(cs.decisions)));
+        noteCards(cs.decisions), hasNext ? null : cta));
     }
-    if (cs.next?.length) {
-      const cta = el("div", { class: "cta-row" });
-      if (cs.live) cta.append(el("a", { class: "btn btn-primary btn-start", href: cs.live, target: "_blank", rel: "noopener" }, "▶ Play it yourself"));
-      cta.append(el("a", { class: "btn btn-start", href: `${root || "./"}#projects` }, "← All projects"));
+    if (hasNext) {
       main.append(csSection({ id: "next", label: "Outlook", title: "What's next", shape: "terminal", className: "cs-next" },
         noteCards(cs.next), cta));
     }
@@ -1652,6 +1669,13 @@
     else $("#projects-spotlight").remove();
     if (projects.length) $("#projects-all").append(renderAllProjects(projects));
     else $("#projects-all").append(emptyMessage("Nothing here yet."));
+    // Coursework: every course project as a large card (picture, course, key number, links)
+    const uniList = $("#coursework-list");
+    if (uniList) {
+      if (uniProjects.length) uniList.append(...uniProjects.map((p, i) => renderSlide(p, i, null)));
+      else uniList.append(emptyMessage("Nothing here yet."));
+      if (uniProjects.length) setText("#coursework-meta", count(uniProjects.length, "project"));
+    }
     renderGithubCard();
     fillList($("#papers-list"), papers, "Nothing here yet.", renderPaper);
     renderAbout();

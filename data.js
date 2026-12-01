@@ -52,11 +52,14 @@ const PROFILE = {
  *                  { type: "browser", src, width, height, label, alt }   screenshot in a browser frame (label = address bar)
  *                  { type: "screen", src, width, height, caption, alt }  pixel-art screen, scaled up without blur
  *                  { type: "code", file, firstLine, code, alt }          real code in an editor window (Lua colouring)
- *   badge        spotlight only: extra label, e.g. "University project · HHN"
+ *   badge        spotlight only: extra label, e.g. "Hochschule Heilbronn · SEB"
  *   tag          short version of the badge for the cards, e.g. "HHN"
  *   stat         spotlight only: highlighted number, e.g. { value: "16,000+", label: "registered players" }
  *   status       spotlight only: small badge text, e.g. "Live" or "Archived"
  *   continued    false = the status badge is grey (archived), otherwise green
+ *   coursework   true = project from my studies at Hochschule Heilbronn: listed under "Coursework" (one large card
+ *                each, like a spotlight slide) instead of under "Projects"
+ *   course       coursework: label above the title instead of the topic, e.g. "Design Thinking · SEB"
  */
 
 // Order of the topic filters. A new topic? Add it here and use the exact same name as "category".
@@ -82,11 +85,31 @@ const PROJECTS = [
       type: "browser", src: "assets/npc-workshop/game-main-menu.webp", width: 1127, height: 796, label: "npcworkshop.pharelljay.me",
       alt: "The NPC Workshop main menu: title and pitch, an AND gate lighting a lamp, the Wild West world map and the badges",
     },
-    badge: "University project · HHN · team of 3",
+    badge: "Hochschule Heilbronn · SEB · team of 3",
     tag: "HHN",
     stat: { value: "7", label: "levels across 2 worlds" },
     status: "Live",
-    highlight: true,
+    coursework: true,
+    course: "Design Thinking · SEB",
+  },
+  {
+    title: "CampusRide",
+    description: "A carpooling app for students and staff of one university, taken from a first idea to a clickable prototype: scope statement, a product backlog of 66 user stories, 10 usage scenarios and 53 mobile mock-ups.",
+    tech: ["Requirements", "User Stories", "HTML", "CSS", "JavaScript"],
+    repo: "https://github.com/PharellJay/CampusRide",
+    demo: "https://campusride.pharelljay.me",
+    demoLabel: "Try the prototype",
+    caseStudy: "projects/campusride.html",
+    visual: {
+      type: "browser", src: "assets/campusride/prototype-search-results.webp", width: 1500, height: 900, label: "campusride.pharelljay.me",
+      alt: "The CampusRide prototype: the list of scenarios, a phone showing three rides to campus, and what happens on this screen",
+    },
+    badge: "Hochschule Heilbronn · SEB · team of 3",
+    tag: "HHN",
+    stat: { value: "53", label: "screens in 10 scenarios" },
+    status: "Live",
+    coursework: true,
+    course: "GSE1 · SEB",
   },
   {
     title: "RedM Anticheat",
@@ -395,6 +418,10 @@ const PROJECTS = [
  *   title, label, pitch, intro       hero: small label, title, large opening sentence, a second sentence
  *   facts        [label, value] pairs under the intro (role, course, timeframe, ...)
  *   live, repo   links for the "Play live" and "View code" buttons
+ *   liveLabel    optional text for the "Play live" button, e.g. "Try the prototype"
+ *   section      section of the home page the "back" links lead to: "coursework" or "projects" (default)
+ *   about        optional schema.org description of the thing the case study is about (search engines);
+ *                without it, it is described as an educational browser game
  *   screenshot   { src, width, height, alt }: shown in a browser frame under the hero, links to "live"
  *   stats        [{ value, label }] strip under the hero
  *   challenge    the question the project started from
@@ -408,8 +435,8 @@ const PROJECTS = [
  *   { type: "quote", label, text }                    { type: "list", intro, items: [...] } (numbered)
  *   { type: "flow", items: [...] }                    short steps in a row with arrows
  *   { type: "steps", items: [{ title, text }] }       numbered iterations on a vertical line
- *   { type: "figure", src, pdf, alt, caption }        image that opens its PDF
- *   { type: "gallery", pdf, items: [{ src, alt }], caption }
+ *   { type: "figure", src, pdf, alt, caption }        image that opens its PDF (without pdf: links to href, if any)
+ *   { type: "gallery", pdf, items: [{ src, alt, href }], caption }   without pdf, each image links to its href
  *   { type: "table", head: [...], rows: [[...]], collapsed: true }  collapsed = behind a toggle
  */
 const CASE_STUDIES = {
@@ -420,12 +447,13 @@ const CASE_STUDIES = {
     intro: "A browser game that teaches students aged 16 and up the basics of digital logic: signals 0/1 and the gates AND, OR and NOT. The test scene shows right away whether the NPC reacts correctly.",
     facts: [
       ["Role", "Developer of the digital prototype, part of a 3-person team"],
-      ["Course", "Design Thinking, Hochschule Heilbronn, winter term 2026/27"],
+      ["Course", "Design Thinking, Software Engineering (SEB), Hochschule Heilbronn – TechCampus Sontheim, winter term 2026/27"],
       ["Timeframe", "Oct 2026 – Feb 2027"],
       ["Built with", "Vanilla JavaScript · SVG · no build step"],
     ],
     live: "https://npcworkshop.pharelljay.me",
     repo: "https://github.com/PharellJay/NPCWorkshop",
+    section: "coursework",
     screenshot: {
       src: "assets/npc-workshop/game-main-menu.webp", width: 1127, height: 796,
       alt: "The NPC Workshop main menu: title and pitch, an AND gate lighting a lamp, the Wild West world map with level stations, and the badges “What have I learned?”",
@@ -589,6 +617,200 @@ const CASE_STUDIES = {
     next: [
       { title: "Test with real players", text: "Students from the target group who don't know the game yet. The test guide is ready." },
       { title: "More chapters and levels", text: "The world map already says “More soon”." },
+    ],
+  },
+  campusride: {
+    title: "CampusRide",
+    label: "Case study · Software Engineering",
+    pitch: "Many students drive to campus alone, while others drive the same route with empty seats. CampusRide matches drivers and passengers of one university by route and lecture times.",
+    intro: "A team project in which we took an app idea through the requirements phase: from a scope statement and a product backlog of 66 user stories to 10 usage scenarios and clickable mock-ups of 53 screens. It is a design prototype, not a released app.",
+    facts: [
+      ["Role", "Idea owner and Product Owner, part of a 3-person team"],
+      ["Course", "GSE1, Software Engineering (SEB), Hochschule Heilbronn – TechCampus Sontheim, winter term 2026/27"],
+      ["Deliverables", "Scope statement · product backlog · scenarios · clickable mock-ups"],
+      ["Built with", "HTML · CSS · JavaScript · no framework"],
+    ],
+    live: "https://campusride.pharelljay.me",
+    liveLabel: "Try the prototype",
+    repo: "https://github.com/PharellJay/CampusRide",
+    section: "coursework",
+    about: {
+      "@type": "CreativeWork",
+      name: "CampusRide – clickable mock-ups",
+      genre: "Interactive prototype of a carpooling app",
+      url: "https://campusride.pharelljay.me",
+    },
+    screenshot: {
+      src: "assets/campusride/prototype-search-results.webp", width: 1500, height: 900,
+      alt: "The CampusRide prototype: on the left the ten scenarios, in the middle a phone with three rides from Bad Rappenau to campus, on the right what happens on this screen and the user stories it covers",
+    },
+    stats: [
+      { value: "81", label: "backlog items" },
+      { value: "66", label: "user stories" },
+      { value: "10", label: "usage scenarios" },
+      { value: "53", label: "mobile screens" },
+    ],
+    challenge: "How can students and staff who drive the same way to campus share the ride, and only with people from their own university?",
+    phases: [
+      {
+        id: "idea",
+        name: "Idea",
+        shape: "cloud",
+        lead: "It started as one card on the course's idea board.",
+        blocks: [
+          { type: "text", paragraphs: [
+            "At the start of the project every student pinned an app idea to a shared TaskCards board: a short description, the main features and the value it brings. My card was CampusRide. Our team of three chose it for the project, and as the idea owner I took the role of Product Owner.",
+          ] },
+          { type: "quote", label: "The idea card", text: "CampusRide is a mobile app that helps students and staff share rides to the university. Many students commute from villages with poor public transport and drive alone, while others drive the same route with empty seats. CampusRide matches drivers and passengers by route and lecture times, so they save money and reduce CO₂. Only university members can sign up." },
+          { type: "cards", title: "Main features on the card", items: [
+            { tag: "F1", title: "Offer & find rides", text: "Drivers post rides with route, time, free seats and price; passengers search by start, campus and arrival time. One-time or weekly." },
+            { tag: "F2", title: "Matching", text: "A timetable import suggests rides that fit your lectures; filters such as non-smoking or women-only." },
+            { tag: "F3", title: "Booking & chat", text: "Request a seat, the driver accepts or declines; in-app chat and push notifications." },
+            { tag: "F4", title: "Safety", text: "Sign-up with a university email address and ratings after each ride." },
+          ] },
+          { type: "flow", title: "Value & impact", items: ["Cheaper commuting", "Fewer cars on campus", "Less CO₂"] },
+        ],
+      },
+      {
+        id: "scope",
+        name: "Scope",
+        when: "Part 1 · Nov 2026",
+        shape: "paper",
+        lead: "Before writing a single user story, we pinned down what CampusRide is, who has a stake in it and what it is not.",
+        blocks: [
+          { type: "text", title: "The name", paragraphs: [
+            "CampusRide says in two words what the app does: rides to and from campus. It reads the same in German and English and makes clear that the app is limited to the university community rather than general carpooling. The tagline “Share the way to uni.” stresses that every ride splits the costs.",
+          ] },
+          { type: "quote", label: "Project goal", text: "A mobile app (Release 1) with which a verified university member can offer a ride to campus, and another member can find it, request a seat and receive a confirmation from the driver." },
+          { type: "stats", title: "The scope statement", items: [
+            { value: "14", label: "stakeholder groups" },
+            { value: "9", label: "deliverables" },
+            { value: "9", label: "constraints & risks" },
+            { value: "8", label: "assumptions" },
+          ] },
+          { type: "cards", title: "Assumptions that could change the plan", items: [
+            { tag: "A2", title: "Timetables export as iCal", text: "If the university's timetable system can't export .ics files, timetable matching needs a custom import and moves to a later release." },
+            { tag: "A4", title: "Enough drivers join", text: "The app only works with enough rides (target: 50 per week at one campus). Otherwise passengers find nothing and leave." },
+            { tag: "A5", title: "Prices are capped, payment happens outside the app", text: "Drivers may only share their costs, so prices are capped at €0.15 per km. If a legal check asks for less, or for in-app payment, the backlog changes." },
+          ] },
+          { type: "list", title: "Deliberately left out", intro: "To keep Release 1 small, the scope statement excludes, among others:", items: [
+            "in-app payment (kept as an epic for a later release)",
+            "rides that don't start or end at a campus",
+            "real-time GPS tracking and navigation during the ride",
+            "insurance, commercial drivers and taxis",
+            "members of other universities, tablet and web apps",
+          ] },
+        ],
+      },
+      {
+        id: "backlog",
+        name: "Backlog",
+        when: "Part 1 · Nov 2026",
+        shape: "database",
+        lead: "The initial product backlog: 81 items on three levels, every one with acceptance criteria.",
+        blocks: [
+          { type: "flow", title: "Structure", items: ["3 themes", "12 epics", "66 user stories", "Given / When / Then"] },
+          { type: "stats", items: [
+            { value: "32", label: "Must: Release 1 (MVP)" },
+            { value: "34", label: "Should: the release after" },
+            { value: "1–3", label: "complexity per story" },
+          ] },
+          { type: "quote", label: "Example: US-01", text: "As a new user, I want to register with my university email address so that only university members can join." },
+          { type: "table", title: "Its acceptance criteria", head: ["Given", "When", "Then"], rows: [
+            ["an email address with an allowed university domain and a password with at least 8 characters", "I register", "my account is created and stays inactive until I verify my address"],
+            ["an email address with any other domain", "I register", "registration is rejected and I am told that a university address is required"],
+            ["the email address is already registered", "I register", "registration is rejected and I am told that an account already exists"],
+          ] },
+          { type: "steps", title: "How the backlog took shape", items: [
+            { title: "First draft: 95 items", text: "4 themes, 12 epics and 79 user stories, prioritised with Must, Should and Could, including a fourth theme on sustainable commuting with an epic for impact statistics." },
+            { title: "Cut to what the releases need: 74 items", text: "The Could stories and the sustainability theme were dropped; CO₂ and savings statistics moved to the list of later releases. What remained: 3 themes, 11 epics and 60 stories, each Must or Should." },
+            { title: "Criteria as business rules, not screens", text: "The acceptance criteria were rewritten without forms, button labels or exact messages. “Then I see ‘An account with this email already exists’” became “Then registration is rejected and I am told that an account already exists”, so the solution stays open for the team." },
+            { title: "Team review: 81 items", text: "The review with the team added six stories, such as automatic seat confirmation, an emergency call during the ride and automatic timetable updates, and in-app payment as epic E-12." },
+          ] },
+          { type: "table", title: "From idea card to user stories", collapsed: true, head: ["Feature on the idea card", "Covered by"], rows: [
+            ["Drivers post rides with route, time, free seats and price", "US-14, US-15, US-16, US-17"],
+            ["Passengers search by start location, campus and arrival time", "US-25, US-26, US-27"],
+            ["One-time or weekly rides", "US-14, US-18, US-21, US-36"],
+            ["Timetable import suggests rides that fit your lectures", "US-40, US-42, US-43"],
+            ["Filters (non-smoking, women-only)", "US-09, US-23, US-28, US-29"],
+            ["Request a seat; the driver accepts or declines", "US-32, US-33, US-34, US-35"],
+            ["In-app chat and push notifications", "US-45, US-46, US-47, US-52"],
+            ["Sign-up with a university email address", "US-01, US-02"],
+            ["Ratings after each ride", "US-53, US-54, US-55"],
+            ["Value & impact: cheaper commuting, less CO₂", "US-14, US-16"],
+          ] },
+        ],
+      },
+      {
+        id: "scenarios",
+        name: "Scenarios",
+        when: "Part 2 · Dec 2026",
+        shape: "player",
+        lead: "Ten usage scenarios show the backlog in action, each told from the view of one person.",
+        blocks: [
+          { type: "cards", title: "The people in the scenarios", items: [
+            { tag: "Lena", title: "Passenger", text: "First-semester student from Bad Rappenau who rides along as a passenger. Appears in six of the ten scenarios." },
+            { tag: "Jonas", title: "Driver", text: "Student from Sinsheim who drives to campus and has free seats." },
+            { tag: "Markus", title: "Staff driver", text: "Lab engineer at the university who offers a weekly ride for the whole semester." },
+            { tag: "Aylin", title: "Passenger", text: "Student from Neckarsulm who looks for women-only, non-smoking rides." },
+          ] },
+          { type: "list", title: "The ten scenarios", items: [
+            "Sign up with a university email address",
+            "Offer a one-time ride to campus",
+            "Find a ride and request a seat",
+            "Accept a seat request",
+            "Get the confirmation and agree on the meeting point",
+            "Offer a weekly ride for the semester",
+            "Import the timetable and get matching rides",
+            "Filter for women-only and non-smoking rides",
+            "Rate the driver after the ride",
+            "Driver cancels, passenger finds another ride",
+          ] },
+          { type: "text", paragraphs: [
+            "Each scenario names its actor, goal and the user stories it covers, and lists the steps; the steps where the system shows a page point to a screen. Together, the scenarios cover every main feature of the idea card.",
+          ] },
+        ],
+      },
+      {
+        id: "mockups",
+        name: "Mock-ups",
+        when: "Part 2 · Dec 2026",
+        shape: "code",
+        lead: "A landing page and one set of high-fidelity mobile screens per scenario: 53 screens in all.",
+        blocks: [
+          { type: "text", paragraphs: [
+            "The screens are not drawn in a design tool but built in HTML and CSS from one shared set of components: ride cards, buttons, the tab bar, the profile header. That keeps all 53 screens consistent, and one source produces both the clickable prototype and the printed storyboard.",
+          ] },
+          { type: "gallery", title: "A few of the screens", caption: "Landing page, ride details, ride suggestions from the timetable and the search filters. Click a screen to open it in the prototype.",
+            items: [
+              { src: "assets/campusride/screen-landing.webp", alt: "Landing page: “Share the way to uni.”, a map from your village to campus, three benefits and sign-up with a university email", href: "https://campusride.pharelljay.me/#L-1" },
+              { src: "assets/campusride/screen-ride-details.webp", alt: "Ride details: route from Sinsheim via Bad Rappenau to Campus Sontheim, price €3.00, 3 free seats and the driver Jonas W.", href: "https://campusride.pharelljay.me/#3-3" },
+              { src: "assets/campusride/screen-timetable-suggestions.webp", alt: "Suggestions based on the timetable: a ride that arrives 25 minutes before the first lecture, and one for the way home", href: "https://campusride.pharelljay.me/#7-4" },
+              { src: "assets/campusride/screen-filters.webp", alt: "Search results with the filters non-smoking and women-only switched on", href: "https://campusride.pharelljay.me/#8-3" },
+            ] },
+        ],
+      },
+      {
+        id: "prototype",
+        name: "Prototype",
+        when: "Dec 2026",
+        shape: "computer",
+        lead: "All scenarios clickable in the browser, with no account and nothing to install.",
+        blocks: [
+          { type: "flow", title: "How it works", items: ["Pick a scenario", "Tap the orange element", "Read what happens", "See the user stories"] },
+          { type: "text", paragraphs: [
+            "On the left you choose the landing page or one of the ten scenarios. In the middle, the element to tap next is marked in orange on the phone (the arrow keys work too). On the right you see what happens on the current screen, the next user action and the user stories the scenario covers. Every screen has its own link, so a reviewer can jump straight to it.",
+          ] },
+        ],
+      },
+    ],
+    decisions: [
+      { title: "Stories describe needs, not screens", text: "User stories and acceptance criteria don't prescribe screens, labels or technology, so the solution stays open for discussion with the team." },
+      { title: "Payment stays an epic", text: "In-app payment is still too vague to split into stories, so it remains epic E-12 until a provider and refund rules are agreed." },
+      { title: "A price cap from the law", text: "Under the German Passenger Transport Act drivers may only share their costs, so the app suggests €0.08 per km and rejects prices above €0.15 per km." },
+      { title: "Only Must and Should", text: "Must means Release 1, Should the release after. The Could items of the first draft were dropped to keep the backlog focused." },
+      { title: "Mock-ups in code", text: "Building the screens in HTML and CSS gave one source for the clickable prototype and the storyboard PDF." },
+      { title: "The same people in every scenario", text: "Four recurring people instead of a new name per scenario, so the scenarios read as one story and fit together." },
     ],
   },
 };

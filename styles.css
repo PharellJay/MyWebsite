@@ -350,6 +350,8 @@ a.status-badge:hover { color: var(--text); border-color: rgb(var(--xp-rgb) / 0.4
 .slide-stat-label { font: 500 .72rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
 .slide .project-actions { margin-top: auto; padding-top: 20px; }
 .slide .tech-pills { margin-top: 14px; }
+/* Coursework: the course projects as large cards (slide layout) one below the other, not in a carousel */
+.coursework-list { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 
 /* arrows and dots under the track; the current dot stretches and fills up until the next slide */
 .spot-controls { display: flex; align-items: center; justify-content: center; gap: 14px; }
@@ -1159,6 +1161,8 @@ a.status-badge:hover { color: var(--text); border-color: rgb(var(--xp-rgb) / 0.4
 }
 .cs-figure:hover .cs-open, .cs-figure:focus-visible .cs-open { opacity: 1; transform: none; }
 .cs-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+/* four phone screens side by side (CampusRide) */
+.cs-gallery:has(> :nth-child(4)) { grid-template-columns: repeat(4, 1fr); }
 
 /* tables (insight → mechanic, deviations from the brief) */
 .cs-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
@@ -1202,6 +1206,7 @@ a.status-badge:hover { color: var(--text); border-color: rgb(var(--xp-rgb) / 0.4
   .cs-stat dd { font-size: 1.5rem; }
   .cs-notes { grid-template-columns: 1fr; gap: 28px; }
   .cs-gallery { gap: 8px; }
+  .cs-gallery:has(> :nth-child(4)) { grid-template-columns: repeat(2, 1fr); }
   .cs-flow li + li { margin-left: 24px; }
 
   /* tables: each row becomes a small card, with the column name above each value */

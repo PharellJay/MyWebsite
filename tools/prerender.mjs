@@ -102,17 +102,25 @@ function homeJsonLd() {
   ]);
 }
 
-function homeProjects() {
-  const items = PROJECTS.map((pr) => {
+// Coursework at Hochschule Heilbronn (coursework: true) has its own section on the home page
+function projectItems(list) {
+  return list.map((pr) => {
     const links = [
       pr.repo && link(pr.repo, "Source code on GitHub"),
       pr.demo && link(pr.demo, pr.demoLabel || "Live demo"),
       pr.caseStudy && link(pr.caseStudy, "Read the case study"),
     ].filter(Boolean);
-    return `<li><h3>${pr.repo ? link(pr.repo, pr.title) : esc(pr.title)}</h3>${p(pr.description)}${(pr.details || []).map(p).join("")}` +
+    return `<li><h3>${pr.repo ? link(pr.repo, pr.title) : esc(pr.title)}</h3>${pr.course ? p(pr.course) : ""}${p(pr.description)}${(pr.details || []).map(p).join("")}` +
       `${pr.tech?.length ? `<p>Built with: ${esc(pr.tech.join(", "))}</p>` : ""}${links.length ? `<p>${links.join(" · ")}</p>` : ""}</li>`;
   });
-  return `<ul class="static-content" data-prerender>${items.join("")}</ul>`;
+}
+
+function homeProjects() {
+  return `<ul class="static-content" data-prerender>${projectItems(PROJECTS.filter((pr) => !pr.coursework)).join("")}</ul>`;
+}
+
+function homeCoursework() {
+  return `<ul class="static-content" data-prerender>${projectItems(PROJECTS.filter((pr) => pr.coursework)).join("")}</ul>`;
 }
 
 function homePapers() {
@@ -160,7 +168,8 @@ function block(b, prefix) {
 
 function caseStudyHtml(cs, prefix) {
   const facts = cs.facts?.length ? `<dl>${cs.facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>` : "";
-  const links = [cs.live && link(cs.live, "Play it live"), cs.repo && link(cs.repo, "Source code on GitHub")].filter(Boolean);
+  const links = [cs.live && link(cs.live, cs.liveLabel || "Play it live"), cs.repo && link(cs.repo, "Source code on GitHub")].filter(Boolean);
+  const back = cs.section === "coursework" ? link(`${prefix}#coursework`, "All coursework") : link(`${prefix}#projects`, "All projects");
   const phases = (cs.phases || []).map((ph) =>
     `<h2>${esc(ph.name)}${ph.when ? ` <small>(${esc(ph.when)})</small>` : ""}</h2>${p(ph.lead)}${(ph.blocks || []).map((b) => block(b, prefix)).join("")}`).join("");
   const notes = (title, items) => (items?.length ? `<h2>${esc(title)}</h2>${items.map((d) => `<h3>${esc(d.title)}</h3>${p(d.text)}`).join("")}` : "");
@@ -168,7 +177,7 @@ function caseStudyHtml(cs, prefix) {
     `${p(cs.pitch)}${p(cs.intro)}${facts}${links.length ? `<p>${links.join(" · ")}</p>` : ""}` +
     `${cs.challenge ? `<h2>The challenge</h2>${p(cs.challenge)}` : ""}${phases}` +
     `${notes("Key decisions", cs.decisions)}${notes("What's next", cs.next)}` +
-    `<p>${link(`${prefix}#projects`, "All projects")}</p></div></section>`;
+    `<p>${back}</p></div></section>`;
 }
 
 function caseStudyJsonLd(cs, path, published, modified) {
@@ -187,21 +196,26 @@ function caseStudyJsonLd(cs, path, published, modified) {
       dateModified: modified,
       author: { "@id": PERSON_ID },
       publisher: { "@id": PERSON_ID },
-      about: {
-        "@type": "VideoGame",
-        name: cs.title,
-        description: plain(cs.pitch),
-        ...(cs.live ? { url: cs.live } : {}),
-        gamePlatform: "Web browser",
-        genre: "Educational game",
-        ...(cs.repo ? { sameAs: [cs.repo] } : {}),
-      },
+      // What the case study is about: cs.about if given, else an educational browser game (NPC Workshop)
+      about: cs.about
+        ? { ...cs.about, description: plain(cs.pitch), ...(cs.repo ? { sameAs: [cs.repo] } : {}) }
+        : {
+          "@type": "VideoGame",
+          name: cs.title,
+          description: plain(cs.pitch),
+          ...(cs.live ? { url: cs.live } : {}),
+          gamePlatform: "Web browser",
+          genre: "Educational game",
+          ...(cs.repo ? { sameAs: [cs.repo] } : {}),
+        },
     },
     {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: PROFILE.name, item: SITE },
-        { "@type": "ListItem", position: 2, name: "Projects", item: `${SITE}#projects` },
+        cs.section === "coursework"
+          ? { "@type": "ListItem", position: 2, name: "Coursework", item: `${SITE}#coursework` }
+          : { "@type": "ListItem", position: 2, name: "Projects", item: `${SITE}#projects` },
         { "@type": "ListItem", position: 3, name: cs.title, item: url },
       ],
     },
@@ -221,6 +235,7 @@ function update(file, blocks) {
 update("index.html", {
   jsonld: homeJsonLd(),
   projects: homeProjects(),
+  coursework: homeCoursework(),
   papers: homePapers(),
   stack: homeStack(),
   education: homeEducation(),

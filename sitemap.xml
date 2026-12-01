@@ -3,12 +3,17 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://pharelljay.me/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://pharelljay.me/projects/npc-workshop.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <image:image><image:loc>https://pharelljay.me/assets/npc-workshop/game-main-menu.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://pharelljay.me/projects/campusride.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://pharelljay.me/assets/campusride/prototype-search-results.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://pharelljay.me/papers/wird-eine-kuenstliche-intelligenz-irgendwann-wie-ein-mensch-sein.pdf</loc>
