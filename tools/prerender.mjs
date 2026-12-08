@@ -42,7 +42,7 @@ const jsonLd = (graph) =>
   `<script type="application/ld+json">\n${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }, null, 2).replace(/</g, "\\u003c")}\n</script>`;
 
 const PERSON_ID = `${SITE}#person`;
-const sameAs = [PROFILE.github, PROFILE.linkedin].filter(Boolean);
+const sameAs = [PROFILE.github, PROFILE.linkedin, PROFILE.kofi].filter(Boolean);
 
 function person() {
   const uni = EDUCATION.find((e) => e.icon === "university");

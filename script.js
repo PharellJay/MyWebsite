@@ -86,10 +86,10 @@
       const isUrl = /^https?:\/\//.test(value);
       const name = link.textContent.trim();
 
-      // CV: a file link that keeps its text label, so it's obvious at a glance
-      if (key === "cv") {
+      // CV and Ko-fi keep their text label, so it's obvious at a glance what they are
+      if (key === "cv" || key === "kofi") {
         link.textContent = "";
-        link.append(icon("cv"), el("span", {}, name));
+        link.append(icon(key), el("span", {}, name));
         link.href = value;
         return;
       }
@@ -143,6 +143,8 @@
     email: '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></g>',
     // Lucide "file-text" (CV download)
     cv: '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></g>',
+    // Lucide "coffee" (Ko-fi support link)
+    kofi: '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></g>',
     // Lucide "chevron-down" (Other projects toggle)
     chevron: '<path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/>',
     // Lucide "send" (paper plane)

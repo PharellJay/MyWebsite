@@ -67,7 +67,7 @@ All text lives in `data.js`, and every block there is documented with comments e
 
 | Block        | What it controls                                                     |
 | ------------ | -------------------------------------------------------------------- |
-| `PROFILE`    | Name, tagline, intro, status badge, photo, social links, CV          |
+| `PROFILE`    | Name, tagline, intro, status badge, photo, social links, CV, Ko-fi   |
 | `PROJECTS`   | One `featured` project, `highlight` projects as large rows, the rest as a compact list |
 | `PAPERS`     | Scientific works with abstract and an optional PDF                   |
 | `ABOUT`      | The "About me" text and cards                                        |

@@ -16,6 +16,7 @@
  *   githubStats     true = GitHub profile card under the projects (avatar, name, live stats and
  *                   languages for the github account above; links to the profile) (false to hide)
  *   cv              path to your CV PDF, e.g. "papers/cv.pdf"; adds a "CV" button at the top and in Contact ("" to hide)
+ *   kofi            Ko-fi page; adds a "Support on Ko-fi" button in Contact (the footer link is in index.html) ("" to hide)
  */
 const PROFILE = {
   name: "Pharell Jay Jeyakumar",
@@ -30,6 +31,7 @@ const PROFILE = {
   linkedin: "https://www.linkedin.com/in/pharell-jay-jeyakumar/",
   email: "contact@pharelljay.me",
   cv: "",
+  kofi: "https://ko-fi.com/pharelljay10",
 };
 
 /*
