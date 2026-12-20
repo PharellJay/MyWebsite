@@ -49,6 +49,7 @@
 
   function init() {
     if (caseKey) chapters(); else { companion(); github(); }
+    decks();
   }
 
   /* ---------- clicks, handled once for the whole page ---------- */
@@ -63,6 +64,17 @@
         scrollTo({ top: y, behavior: "instant" });
         document.querySelector(`[data-set-lang="${next}"]`)?.focus();
       }
+      return;
+    }
+
+    // phones: unfold the parts of a project card that are hidden there
+    const more = e.target.closest(".m-more");
+    if (more) {
+      const card = more.closest("article");
+      const open = !card.classList.contains("open");
+      card.classList.toggle("open", open);
+      more.setAttribute("aria-expanded", String(open));
+      more.textContent = open ? more.dataset.less : more.dataset.more;
       return;
     }
 
@@ -231,6 +243,43 @@
       });
       box.prepend(bar);
     }
+  }
+
+  /* ---------- phones: rows of cards are swiped sideways, with dots that show and pick the card ---------- */
+  function decks() {
+    document.querySelectorAll(".deck").forEach((deck) => {
+      const cards = [...deck.children];
+      if (cards.length < 2) return;
+      // only phones scroll the row sideways, so only there is it a keyboard stop
+      if (matchMedia("(max-width: 860px)").matches) deck.tabIndex = 0;
+      deck.setAttribute("role", "region");
+      const label = deck.closest("section, .block")?.querySelector("h2, h3")?.textContent;
+      if (label) deck.setAttribute("aria-label", label);
+      const dots = document.createElement("div");
+      dots.className = "deck-dots";
+      const buttons = cards.map((card, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.setAttribute("aria-label", Render.UI.deck[lang](i + 1, cards.length));
+        b.addEventListener("click", () => deck.scrollTo({ left: card.offsetLeft - deck.offsetLeft - parseFloat(getComputedStyle(deck).scrollPaddingLeft || 0), behavior: "smooth" }));
+        dots.append(b);
+        return b;
+      });
+      (deck.closest(".table-wrap") || deck).after(dots); // a table row of cards gets its dots below the table
+      const mark = () => {
+        // the card closest to the left edge is the current one; at the very end, the last one
+        const end = deck.scrollLeft + deck.clientWidth >= deck.scrollWidth - 4;
+        let i = end ? cards.length - 1 : 0;
+        if (!end) {
+          let best = Infinity;
+          cards.forEach((c, k) => { const d = Math.abs(c.offsetLeft - deck.offsetLeft - 20 - deck.scrollLeft); if (d < best) { best = d; i = k; } });
+        }
+        buttons.forEach((b, k) => b.setAttribute("aria-current", String(k === i)));
+      };
+      deck.addEventListener("scroll", mark, { passive: true });
+      mark();
+      cleanup.push(() => { deck.removeEventListener("scroll", mark); dots.remove(); });
+    });
   }
 
   /* ---------- case studies: the chapter bar follows the reader ---------- */

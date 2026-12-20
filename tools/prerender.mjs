@@ -24,7 +24,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (f) => readFileSync(join(ROOT, f), "utf8");
 
 // Version for the browser cache: raise it when styles.css, script.js, render.js or data.js change
-const V = 61;
+const V = 62;
 
 // data.js and render.js declare their blocks with const/var: run both in one context and read them back
 const NAMES = ["SITE", "PROFILE", "ABOUT", "PROJECT_GROUPS", "PROJECTS", "EDUCATION", "PAPERS", "SKILLS", "CONTACT", "CASE_STUDIES", "Render"];

@@ -57,6 +57,9 @@ var Render = (function () {
     learned: { en: "What it taught me", de: "Was ich dabei gelernt habe" },
     devDetails: { en: "Technical details for developers", de: "Technische Details für Entwickler" },
     details: { en: "Technical details", de: "Technische Details" },
+    moreDetails: { en: "More details", de: "Mehr Details" },
+    lessDetails: { en: "Fewer details", de: "Weniger Details" },
+    deck: { en: (n, total) => `Card ${n} of ${total}`, de: (n, total) => `Karte ${n} von ${total}` },
     result: { en: "Result", de: "Ergebnis" },
     more: { en: (n) => `${n} more projects`, de: (n) => `Weitere ${n} Projekte` },
     moreHint: { en: "Side projects, tools and experiments", de: "Nebenprojekte, Tools und Experimente" },
@@ -140,6 +143,9 @@ var Render = (function () {
     return links.length ? `<div class="links">${links.join("")}</div>` : "";
   }
 
+  // phones only: the button that unfolds what a project card hides on small screens
+  const mMore = (lang) => `<button class="m-more" type="button" aria-expanded="false" data-more="${esc(tr(UI.moreDetails, lang))}" data-less="${esc(tr(UI.lessDetails, lang))}">${esc(tr(UI.moreDetails, lang))}</button>`;
+
   /* ---------- home page ---------- */
   const SECTIONS = [
     { id: "about", shape: "person" },
@@ -181,7 +187,7 @@ var Render = (function () {
     const about = section("about", head("about") +
       `<p class="lead">${stars(t(ABOUT.lead))}</p>` +
       (ABOUT.paragraphs || []).map((p) => `<p class="about-p">${esc(t(p))}</p>`).join("") +
-      `<div class="about-cards">${(ABOUT.cards || []).map((c) =>
+      `<div class="about-cards deck">${(ABOUT.cards || []).map((c) =>
         `<article${c.wide ? ' class="wide"' : ""}><h3>${esc(t(c.title))}</h3><p>${esc(t(c.text))}</p>` +
         (c.link ? `<a href="${esc(rel(c.link.href, root))}">${esc(t(c.link.text))} →</a>` : "") + "</article>").join("")}</div>`);
 
@@ -199,7 +205,7 @@ var Render = (function () {
       `<div class="flag-intro"><div class="meta"><span class="tag">${esc(t(flagship.tag))}</span>${flagship.years ? `<span class="tag">${esc(flagship.years)}</span>` : ""}</div>` +
       `<h3>${esc(flagship.title)}</h3><p class="plain">${esc(t(flagship.plain))}</p>` +
       (flagship.stats ? `<div class="stats">${flagship.stats.map((s) => `<div><b>${esc(t(s.value))}</b><span>${esc(t(s.label))}</span></div>`).join("")}</div>` : "") +
-      projectLinks(flagship, lang, root) + `</div></div>` +
+      projectLinks(flagship, lang, root) + mMore(lang) + `</div></div>` +
       `<div class="flag-cols">` +
       [[UI.built, flagship.built], [UI.learned, flagship.learned]].filter(([, l]) => l?.length).map(([h, l]) =>
         `<div><h4>${esc(t(h))}</h4><ul class="kv">${l.map((r) => `<li><b>${esc(t(r.k))}</b><span>${esc(t(r.v))}</span></li>`).join("")}</ul></div>`).join("") +
@@ -207,13 +213,13 @@ var Render = (function () {
       (flagship.details?.length ? `<details class="tech"><summary>${esc(t(UI.devDetails))}</summary>${dots(flagship.details, lang)}${chips(flagship.tech, lang)}</details>` : "") +
       `</article>` : "";
 
-    const featureHtml = features.length ? `<div class="features">${features.map((p) => `<article class="feature">` +
+    const featureHtml = features.map((p, i) => `<article class="feature${i % 2 ? " flip" : ""}">` +
       (p.shot ? `<figure class="shot"><img${p.shot.pixel ? ' class="pixel"' : ""} src="${esc(rel(p.shot.src, root))}" alt="${esc(t(p.shot.alt))}" width="${p.shot.width}" height="${p.shot.height}" loading="lazy" decoding="async"></figure>` : "") +
       `<div class="txt"><div class="meta"><span class="tag">${esc(t(p.tag))}</span></div><h3>${esc(p.title)}</h3><p class="plain">${esc(t(p.plain))}</p>` +
       (p.result ? `<p class="result"><b>${esc(t(UI.result))}</b><span>${esc(t(p.result))}</span></p>` : "") +
       (p.points?.length ? dots(p.points, lang) : "") +
       (p.details?.length ? `<details><summary>${esc(t(UI.details))}</summary>${dots(p.details, lang)}${chips(p.tech, lang)}</details>` : "") +
-      projectLinks(p, lang, root) + `</div></article>`).join("")}</div>` : "";
+      projectLinks(p, lang, root) + mMore(lang) + `</div></article>`).join("");
 
     const moreHtml = more.length ? `<details class="more"><summary><div><b>${esc(UI.more[lang](more.length))}</b><br><span class="hint">${esc(t(UI.moreHint))}</span></div></summary><div class="more-body">` +
       PROJECT_GROUPS.map((g) => {
@@ -232,7 +238,9 @@ var Render = (function () {
         `<span class="gh-langs" aria-hidden="true"></span><span class="gh-cta">${esc(t(UI.gh.cta))} ↗</span></a>`;
     })() : "";
 
-    const work = section("work", head("work", UI.of[lang](shown, PROJECTS.length)) + flagHtml + featureHtml + moreHtml + ghHtml);
+    const work = section("work", head("work", UI.of[lang](shown, PROJECTS.length)) +
+      // flagship and features in one row of cards: stacked on wide screens, swiped through on phones
+      `<div class="work-deck deck">${flagHtml}${featureHtml}</div>` + moreHtml + ghHtml);
 
     /* coursework */
     const course = PROJECTS.filter((p) => p.kind === "coursework");
@@ -260,7 +268,7 @@ var Render = (function () {
 
     /* skills */
     const skills = section("skills", head("skills", t(UI.skillsSub)) +
-      `<div class="caps">${SKILLS.caps.map((c) => `<div class="cap"><h3>${esc(t(c.title))}</h3><p class="used">${esc(c.used)}</p><p>${esc(t(c.text))}</p>${chips(c.chips, lang)}</div>`).join("")}</div>` +
+      `<div class="caps deck">${SKILLS.caps.map((c) => `<div class="cap"><h3>${esc(t(c.title))}</h3><p class="used">${esc(c.used)}</p><p>${esc(t(c.text))}</p>${chips(c.chips, lang)}</div>`).join("")}</div>` +
       `<div class="techs"><h4>${esc(t(UI.technologies))}</h4>${SKILLS.tech.map((g) => `<div class="trow"><b>${esc(t(g.group))}</b>${chips(g.items, lang)}</div>`).join("")}</div>`);
 
     /* contact */
@@ -304,7 +312,7 @@ var Render = (function () {
       case "stats":
         return wrap(`<div class="cstats">${b.items.map((s) => `<div><b>${esc(t(s.value))}</b><span>${esc(t(s.label))}</span></div>`).join("")}</div>`);
       case "cards":
-        return wrap(`<div class="cards${b.layout ? ` ${b.layout}` : ""}">${b.items.map((c) =>
+        return wrap(`<div class="cards deck${b.layout ? ` ${b.layout}` : ""}">${b.items.map((c) =>
           `<div class="card${c.badge ? " hl" : ""}">${c.badge ? `<span class="badge">${esc(t(c.badge))}</span>` : ""}` +
           `${c.tag ? `<p class="tag">${esc(t(c.tag))}</p>` : ""}<h4>${esc(t(c.title))}</h4><p>${esc(t(c.text))}</p></div>`).join("")}</div>`);
       case "quote":
@@ -317,7 +325,7 @@ var Render = (function () {
           return `<li${item.kind ? ` class="${item.kind}"` : ""}><span class="box">${esc(t(item.text))}</span></li>`;
         }).join("")}</ol>` + (b.note ? `<p class="side-note"><b>${esc(t(b.note.label))}</b> ${esc(t(b.note.text))}</p>` : ""));
       case "steps":
-        return wrap(`<ol class="steps">${b.items.map((s) => `<li><h4>${esc(t(s.title))}</h4><p>${esc(t(s.text))}</p></li>`).join("")}</ol>`);
+        return wrap(`<ol class="steps deck">${b.items.map((s) => `<li><h4>${esc(t(s.title))}</h4><p>${esc(t(s.text))}</p></li>`).join("")}</ol>`);
       case "figure": {
         const href = b.pdf ? rel(b.pdf, root) : b.href;
         const img = `<img src="${esc(rel(b.src, root))}" alt="${esc(t(b.alt))}" loading="lazy" decoding="async">`;
@@ -325,14 +333,14 @@ var Render = (function () {
           `${b.caption ? `<figcaption>${esc(t(b.caption))}</figcaption>` : ""}</figure>`);
       }
       case "gallery":
-        return wrap(`<div class="gallery">${b.items.map((it) => {
+        return wrap(`<div class="gallery deck">${b.items.map((it) => {
           const href = b.pdf ? rel(b.pdf, root) : it.href;
           const img = `<img src="${esc(rel(it.src, root))}" alt="${esc(t(it.alt))}" loading="lazy" decoding="async">`;
           return href ? `<a href="${esc(href)}" target="_blank" rel="noopener">${img}</a>` : `<span>${img}</span>`;
         }).join("")}</div>${b.caption ? `<p class="caption">${esc(t(b.caption))}</p>` : ""}`);
       case "table": {
         const table = `<div class="table-wrap"><table><thead><tr>${b.head.map((h) => `<th>${esc(t(h))}</th>`).join("")}</tr></thead>` +
-          `<tbody>${b.rows.map((r) => `<tr>${r.map((c, i) => `<td data-label="${esc(t(b.head[i]))}">${esc(t(c))}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+          `<tbody class="deck">${b.rows.map((r) => `<tr>${r.map((c, i) => `<td data-label="${esc(t(b.head[i]))}">${esc(t(c))}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
         return b.collapsed ? `<div class="block"><details class="fold"><summary>${esc(t(b.title))}</summary>${table}</details></div>` : wrap(table);
       }
       case "code": {
