@@ -3,29 +3,38 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Marks that JavaScript runs, so the plain HTML version of the content (data-prerender) stays hidden while script.js builds the full one -->
-  <script>document.documentElement.classList.add("js");</script>
+  <!-- Generated from data.js by tools/prerender.mjs; edit data.js (content) or render.js (markup), not this file. -->
   <title>Pharell Jay Jeyakumar · Software Engineering Student</title>
-  <meta name="description" content="Pharell Jay Jeyakumar, Software Engineering student at Hochschule Heilbronn. Projects in game security, machine learning and emulation, and coursework at Hochschule Heilbronn: a learning game and a carpooling app.">
+  <meta name="description" content="Pharell Jay Jeyakumar, Software Engineering student at Hochschule Heilbronn. Projects in game security, machine learning and emulation, coursework, and a team of up to 17 on his own game servers.">
   <meta name="author" content="Pharell Jay Jeyakumar">
-  <!-- The one official address of this page, so search engines don't treat variants (www, index.html, ?v=) as separate pages -->
+  <!-- The one official address of this page, and its version in the other language -->
   <link rel="canonical" href="https://pharelljay.me/">
+  <link rel="alternate" hreflang="en" href="https://pharelljay.me/">
+  <link rel="alternate" hreflang="de" href="https://pharelljay.me/de/">
+  <link rel="alternate" hreflang="x-default" href="https://pharelljay.me/">
   <!-- Link previews (LinkedIn, WhatsApp, ...) -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://pharelljay.me/">
   <meta property="og:site_name" content="Pharell Jay Jeyakumar">
   <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="de_DE">
   <meta property="og:title" content="Pharell Jay Jeyakumar · Software Engineering student">
-  <meta property="og:description" content="Software Engineering student at Hochschule Heilbronn, open to internships & working student roles. Projects and scientific work.">
+  <meta property="og:description" content="Software Engineering student at Hochschule Heilbronn, open to internships &amp; working student roles. Projects, coursework and experience.">
   <meta property="og:image" content="https://pharelljay.me/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Pharell Jay Jeyakumar, Software Engineering student">
   <meta name="twitter:card" content="summary_large_image">
-  <!-- Structured data for search engines: who this page is about, where else that person is found (sameAs), and the
-       projects and papers. Generated from data.js by tools/prerender.mjs; don't edit by hand. -->
-  <!-- prerender:jsonld -->
-<script type="application/ld+json">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#0b0b0e">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=60">
+  <!-- Structured data for search engines: who this is, the projects and papers, or the case study -->
+  <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -34,7 +43,10 @@
       "@id": "https://pharelljay.me/#website",
       "url": "https://pharelljay.me/",
       "name": "Pharell Jay Jeyakumar",
-      "inLanguage": "en",
+      "inLanguage": [
+        "en",
+        "de"
+      ],
       "publisher": {
         "@id": "https://pharelljay.me/#person"
       }
@@ -44,6 +56,7 @@
       "@id": "https://pharelljay.me/#profilepage",
       "url": "https://pharelljay.me/",
       "name": "Pharell Jay Jeyakumar · Software Engineering Student",
+      "inLanguage": "en",
       "isPartOf": {
         "@id": "https://pharelljay.me/#website"
       },
@@ -53,8 +66,69 @@
       "hasPart": [
         {
           "@type": "SoftwareSourceCode",
+          "name": "RedM Anticheat",
+          "description": "Protection software for my own servers, including the world's biggest PvP server for Red Dead Redemption 2: it detects cheaters and bans them for good, even when they make a new account.",
+          "codeRepository": "https://github.com/PharellJay/RedMAnticheat",
+          "url": "https://pharelljay.me/projects/redm.html",
+          "programmingLanguage": [
+            "Lua",
+            "SQL",
+            "JavaScript",
+            "HTML"
+          ],
+          "author": {
+            "@id": "https://pharelljay.me/#person"
+          }
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "name": "Lua Obfuscator",
+          "description": "Makes Lua programs unreadable so nobody can copy or change the code. Can run entirely in the browser.",
+          "codeRepository": "https://github.com/PharellJay/LuaObfuscator",
+          "url": "https://luaobfuscator.pharelljay.me",
+          "programmingLanguage": [
+            "Lua",
+            "JavaScript"
+          ],
+          "author": {
+            "@id": "https://pharelljay.me/#person"
+          }
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "name": "ChessML",
+          "description": "A chess AI that only knows the rules and teaches itself to play, on an ordinary PC instead of a data centre.",
+          "codeRepository": "https://github.com/PharellJay/ChessML",
+          "url": "https://github.com/PharellJay/ChessML",
+          "programmingLanguage": [
+            "Python",
+            "PyTorch",
+            "FastAPI",
+            "JavaScript"
+          ],
+          "author": {
+            "@id": "https://pharelljay.me/#person"
+          }
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "name": "Game Boy Emulator",
+          "description": "The original Game Boy, rebuilt in software from scratch.",
+          "codeRepository": "https://github.com/PharellJay/GBEmulator",
+          "url": "https://github.com/PharellJay/GBEmulator",
+          "programmingLanguage": [
+            "Rust",
+            "egui",
+            "cpal"
+          ],
+          "author": {
+            "@id": "https://pharelljay.me/#person"
+          }
+        },
+        {
+          "@type": "SoftwareSourceCode",
           "name": "NPC Workshop",
-          "description": "A browser game that teaches students logic gates: repair a game's broken NPCs by wiring sensors, gates and actions, no coding needed. Built through a full Design Thinking process, from interviews to a playable prototype.",
+          "description": "A browser game that teaches students logic gates, no coding needed. From 6 interviews to a playable prototype.",
           "codeRepository": "https://github.com/PharellJay/NPCWorkshop",
           "url": "https://pharelljay.me/projects/npc-workshop.html",
           "programmingLanguage": [
@@ -63,7 +137,6 @@
             "CSS",
             "SVG"
           ],
-          "keywords": "Games & Emulation",
           "author": {
             "@id": "https://pharelljay.me/#person"
           }
@@ -71,7 +144,7 @@
         {
           "@type": "SoftwareSourceCode",
           "name": "CampusRide",
-          "description": "A carpooling app for students and staff of one university, taken from a first idea to a clickable prototype: scope statement, a product backlog of 66 user stories, 10 usage scenarios and 53 mobile mock-ups.",
+          "description": "A carpooling app for the university, from idea to clickable prototype: 66 user stories, 10 scenarios, 53 screens.",
           "codeRepository": "https://github.com/PharellJay/CampusRide",
           "url": "https://pharelljay.me/projects/campusride.html",
           "programmingLanguage": [
@@ -87,90 +160,8 @@
         },
         {
           "@type": "SoftwareSourceCode",
-          "name": "RedM Anticheat",
-          "description": "Over 16000 Players have been protected by this server-side driven anticheat for RedM (Red Dead Redemption 2 multiplayer) with 25+ detection modules, hardware-token bans and protected client code.",
-          "codeRepository": "https://github.com/PharellJay/RedMAnticheat",
-          "url": "https://github.com/PharellJay/RedMAnticheat",
-          "programmingLanguage": [
-            "Lua",
-            "SQL",
-            "JavaScript",
-            "HTML"
-          ],
-          "keywords": "Security & Networking",
-          "author": {
-            "@id": "https://pharelljay.me/#person"
-          }
-        },
-        {
-          "@type": "SoftwareSourceCode",
-          "name": "Lua Obfuscator",
-          "description": "A Lua obfuscator written in pure Lua, built around a bytecode virtual machine that turns protected functions into encrypted, per-build randomised bytecode.",
-          "codeRepository": "https://github.com/PharellJay/LuaObfuscator",
-          "url": "https://luaobfuscator.pharelljay.me",
-          "programmingLanguage": [
-            "Lua",
-            "JavaScript"
-          ],
-          "keywords": "Security & Networking",
-          "author": {
-            "@id": "https://pharelljay.me/#person"
-          }
-        },
-        {
-          "@type": "SoftwareSourceCode",
-          "name": "ChessML",
-          "description": "A chess engine that teaches itself by self-play, AlphaZero-style, sized to train on an ordinary CPU, with a live dashboard to watch and play against it.",
-          "codeRepository": "https://github.com/PharellJay/ChessML",
-          "url": "https://github.com/PharellJay/ChessML",
-          "programmingLanguage": [
-            "Python",
-            "PyTorch",
-            "FastAPI",
-            "JavaScript"
-          ],
-          "keywords": "AI & Machine Learning",
-          "author": {
-            "@id": "https://pharelljay.me/#person"
-          }
-        },
-        {
-          "@type": "SoftwareSourceCode",
-          "name": "MineSweepML",
-          "description": "A Minesweeper player that teaches itself from its own games, sized to train on a CPU, with a local web interface to create bots, train them live and watch them play.",
-          "codeRepository": "https://github.com/PharellJay/MineSweepML",
-          "url": "https://github.com/PharellJay/MineSweepML",
-          "programmingLanguage": [
-            "Python",
-            "PyTorch",
-            "FastAPI",
-            "JavaScript"
-          ],
-          "keywords": "AI & Machine Learning",
-          "author": {
-            "@id": "https://pharelljay.me/#person"
-          }
-        },
-        {
-          "@type": "SoftwareSourceCode",
-          "name": "Game Boy Emulator",
-          "description": "An original Game Boy (DMG) emulator written from scratch in Rust: load a .gb ROM and play it with video, sound, remappable controls, battery saves and save states.",
-          "codeRepository": "https://github.com/PharellJay/GBEmulator",
-          "url": "https://github.com/PharellJay/GBEmulator",
-          "programmingLanguage": [
-            "Rust",
-            "egui",
-            "cpal"
-          ],
-          "keywords": "Games & Emulation",
-          "author": {
-            "@id": "https://pharelljay.me/#person"
-          }
-        },
-        {
-          "@type": "SoftwareSourceCode",
           "name": "Decentralised VPN",
-          "description": "A peer-to-peer VPN with no central server: traffic is routed through two encrypted hops and leaves the internet from another peer's IP.",
+          "description": "A VPN with no central server: traffic runs encrypted through two other users.",
           "codeRepository": "https://github.com/PharellJay/DecentralisedVPN",
           "url": "https://github.com/PharellJay/DecentralisedVPN",
           "programmingLanguage": [
@@ -181,23 +172,22 @@
             "Tauri",
             "nftables"
           ],
-          "keywords": "Security & Networking",
           "author": {
             "@id": "https://pharelljay.me/#person"
           }
         },
         {
           "@type": "SoftwareSourceCode",
-          "name": "My Website",
-          "description": "This portfolio, built from scratch in plain HTML, CSS and JavaScript, with all content in a single data file.",
-          "codeRepository": "https://github.com/PharellJay/MyWebsite",
-          "url": "https://github.com/PharellJay/MyWebsite",
+          "name": "MineSweepML",
+          "description": "Learns from its own games and wins 45% of Expert boards, nearly as often as a rule-based solver (50%).",
+          "codeRepository": "https://github.com/PharellJay/MineSweepML",
+          "url": "https://github.com/PharellJay/MineSweepML",
           "programmingLanguage": [
-            "HTML",
-            "CSS",
+            "Python",
+            "PyTorch",
+            "FastAPI",
             "JavaScript"
           ],
-          "keywords": "Dev Tools & Web",
           "author": {
             "@id": "https://pharelljay.me/#person"
           }
@@ -205,7 +195,7 @@
         {
           "@type": "SoftwareSourceCode",
           "name": "Discord Music Bot",
-          "description": "A music bot for our Discord server: play songs from YouTube or Spotify and control the shared queue with slash commands or buttons.",
+          "description": "Music from YouTube or Spotify, controlled together.",
           "codeRepository": "https://github.com/PharellJay/DiscordMusicbot",
           "url": "https://github.com/PharellJay/DiscordMusicbot",
           "programmingLanguage": [
@@ -214,7 +204,6 @@
             "yt-dlp",
             "Spotify API"
           ],
-          "keywords": "Bots & Automation",
           "author": {
             "@id": "https://pharelljay.me/#person"
           }
@@ -222,7 +211,7 @@
         {
           "@type": "SoftwareSourceCode",
           "name": "NotebookLM Discord Bot",
-          "description": "A Discord bot that lets everyone on a server ask questions of shared Google NotebookLM notebooks, add sources and build up notes together.",
+          "description": "Ask shared NotebookLM notebooks right from Discord.",
           "codeRepository": "https://github.com/PharellJay/NotebookLMDiscordBot",
           "url": "https://github.com/PharellJay/NotebookLMDiscordBot",
           "programmingLanguage": [
@@ -230,22 +219,6 @@
             "discord.py",
             "NotebookLM"
           ],
-          "keywords": "Bots & Automation",
-          "author": {
-            "@id": "https://pharelljay.me/#person"
-          }
-        },
-        {
-          "@type": "SoftwareSourceCode",
-          "name": "Gitcheck",
-          "description": "A small command-line tool that finds every git repository inside a folder and shows the status of each one at a glance.",
-          "codeRepository": "https://github.com/PharellJay/Gitcheck",
-          "url": "https://github.com/PharellJay/Gitcheck",
-          "programmingLanguage": [
-            "Bash",
-            "Git"
-          ],
-          "keywords": "Dev Tools & Web",
           "author": {
             "@id": "https://pharelljay.me/#person"
           }
@@ -253,7 +226,7 @@
         {
           "@type": "SoftwareSourceCode",
           "name": "Language Practice Tool",
-          "description": "Practise the everyday sentences and words you actually need, in any language pair, with read-aloud and spaced repetition.",
+          "description": "Practise everyday sentences with read-aloud and spaced repetition.",
           "codeRepository": "https://github.com/PharellJay/LanguagePracticeTool",
           "url": "https://github.com/PharellJay/LanguagePracticeTool",
           "programmingLanguage": [
@@ -262,7 +235,6 @@
             "CSS",
             "LibreTranslate"
           ],
-          "keywords": "Learning & Productivity",
           "author": {
             "@id": "https://pharelljay.me/#person"
           }
@@ -270,7 +242,7 @@
         {
           "@type": "SoftwareSourceCode",
           "name": "Flashcards",
-          "description": "A keyboard-friendly flashcard app for the terminal, with nested folders and decks you can share as a short code.",
+          "description": "Terminal flashcards, shareable as a short code.",
           "codeRepository": "https://github.com/PharellJay/Flashcards",
           "url": "https://github.com/PharellJay/Flashcards",
           "programmingLanguage": [
@@ -278,7 +250,6 @@
             "Textual",
             "JSON"
           ],
-          "keywords": "Learning & Productivity",
           "author": {
             "@id": "https://pharelljay.me/#person"
           }
@@ -286,7 +257,7 @@
         {
           "@type": "SoftwareSourceCode",
           "name": "Questlog",
-          "description": "A to-do list disguised as an RPG quest journal in the terminal, with XP, levels and a JRPG-style dashboard.",
+          "description": "A to-do list as an RPG quest journal.",
           "codeRepository": "https://github.com/PharellJay/Questlog",
           "url": "https://github.com/PharellJay/Questlog",
           "programmingLanguage": [
@@ -294,7 +265,35 @@
             "Textual",
             "JSON"
           ],
-          "keywords": "Learning & Productivity",
+          "author": {
+            "@id": "https://pharelljay.me/#person"
+          }
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "name": "Gitcheck",
+          "description": "Shows the status of every git repo in a folder.",
+          "codeRepository": "https://github.com/PharellJay/Gitcheck",
+          "url": "https://github.com/PharellJay/Gitcheck",
+          "programmingLanguage": [
+            "Bash",
+            "Git"
+          ],
+          "author": {
+            "@id": "https://pharelljay.me/#person"
+          }
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "name": "My Website",
+          "description": "This site, built without a framework.",
+          "codeRepository": "https://github.com/PharellJay/MyWebsite",
+          "url": "https://github.com/PharellJay/MyWebsite",
+          "programmingLanguage": [
+            "HTML",
+            "CSS",
+            "JavaScript"
+          ],
           "author": {
             "@id": "https://pharelljay.me/#person"
           }
@@ -302,8 +301,8 @@
         {
           "@type": "CreativeWork",
           "name": "Wird eine künstliche Intelligenz irgendwann wie ein Mensch sein?",
-          "genre": "Facharbeit (school research paper), Philosophy",
-          "abstract": "Will an AI ever be like a human? The paper weighs Nagel's double-aspect theory, Searle's Chinese Room, functionalism and the Turing test, and uses Kant to ask how we should deal with AI. Conclusion: AI will soon imitate humans convincingly, but a truly human AI with real feelings is still far off. (Written in German.)",
+          "genre": "Facharbeit, Philosophy",
+          "abstract": "The paper weighs Nagel's double-aspect theory, Searle's Chinese Room, functionalism and the Turing test, and uses Kant to ask how we should deal with AI. Conclusion: AI will soon imitate humans convincingly, but a truly human AI with real feelings is still far off. (Written in German.)",
           "inLanguage": "de",
           "datePublished": "2023",
           "url": "https://pharelljay.me/papers/wird-eine-kuenstliche-intelligenz-irgendwann-wie-ein-mensch-sein.pdf",
@@ -336,7 +335,7 @@
       "alumniOf": [
         {
           "@type": "EducationalOrganization",
-          "name": "Leibniz Gymnasium Dormagen"
+          "name": "Leibniz-Gymnasium Dormagen"
         }
       ],
       "knowsLanguage": [
@@ -346,8 +345,9 @@
       "knowsAbout": [
         "Software Engineering",
         "Game Security",
-        "Performance Optimization",
         "Machine Learning",
+        "Emulation",
+        "Team Leadership",
         "Philosophy"
       ],
       "sameAs": [
@@ -359,221 +359,13 @@
   ]
 }
 </script>
-<!-- /prerender:jsonld -->
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="favicon.ico" sizes="48x48">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <meta name="theme-color" content="#09090b">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <!-- Logo font for the Stack section, far down the page: loaded without holding up the first paint -->
-  <link rel="preload" href="https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="stylesheet" href="styles.css?v=53">
 </head>
 <body>
-  <!-- All text content is rendered from data.js by script.js. The name, tagline and intro are also written
-       into the HTML below (keep them in sync with PROFILE) so search engines see them without JavaScript. -->
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a href="#top" class="brand" aria-label="Back to top"><svg class="brand-mark" viewBox="0 0 18 12" shape-rendering="crispEdges" aria-hidden="true"><path class="bm-l" d="M3 2h1v1h-1zM4 2h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1z"/><path class="bm-s" d="M10 0h1v1h-1zM11 0h1v1h-1zM10 1h1v1h-1zM11 1h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM5 11h1v1h-1zM6 11h1v1h-1z"/><path class="bm-r" d="M13 2h1v1h-1zM14 2h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM16 6h1v1h-1zM17 6h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1z"/></svg><span class="brand-name" id="brand-name">Pharell Jay Jeyakumar</span></a>
-      <nav aria-label="Sections" id="nav">
-        <a href="#projects">Projects</a>
-        <a href="#coursework">Coursework</a>
-        <a href="#research">Scientific work</a>
-        <a href="#stack">Stack</a>
-        <a href="#education">Education</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <!-- Small screens: the section links fold into a dropdown behind this button (script.js) -->
-      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
-        <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
-      </button>
-      <ul class="topbar-socials">
-        <li><a class="chip chip-sm" data-profile="github" target="_blank" rel="noopener">GitHub</a></li>
-        <li><a class="chip chip-sm" data-profile="linkedin" target="_blank" rel="noopener">LinkedIn</a></li>
-        <li><a class="chip chip-sm" data-profile="email">Email</a></li>
-      </ul>
-    </div>
-    <!-- Fills up as you scroll down the page -->
-    <div class="scroll-progress" aria-hidden="true"><span id="progress-fill"></span></div>
-  </header>
-
-  <main id="top">
-    <noscript>
-      <div class="wrap noscript">
-        <p>Pharell Jay Jeyakumar, Software Engineering student. Without JavaScript you see a plain version of this page;
-          you can also find my work on <a href="https://github.com/PharellJay">GitHub</a>, or try the
-          <a href="https://luaobfuscator.pharelljay.me/">Lua Obfuscator</a>, the
-          <a href="https://npcworkshop.pharelljay.me/">NPC Workshop</a> learning game and the
-          <a href="https://campusride.pharelljay.me/">CampusRide</a> mock-ups.</p>
-      </div>
-    </noscript>
-    <section class="hero">
-      <div class="wrap hero-inner">
-        <div class="hero-main">
-          <!-- Status badge from PROFILE.status (links to the Contact section) -->
-          <a href="#contact" class="status-badge"></a>
-          <h1 id="name">Pharell Jay Jeyakumar</h1>
-          <p class="tagline" id="tagline">Software Engineering student at Hochschule Heilbronn</p>
-          <!-- PROFILE.location, PROFILE.languages -->
-          <dl class="stats" id="hero-stats"></dl>
-          <p class="intro" id="intro">I build tools that solve real problems, from an anticheat protecting large game servers to small apps for everyday learning. Here you'll find my projects and papers.</p>
-          <div class="cta-row">
-            <a class="btn btn-primary btn-start" href="#projects">View projects <span aria-hidden="true">↓</span></a>
-            <!-- Links come from PROFILE in data.js; icons are added by script.js -->
-            <ul class="chips">
-              <li><a class="chip" data-profile="github" target="_blank" rel="noopener">GitHub</a></li>
-              <li><a class="chip" data-profile="linkedin" target="_blank" rel="noopener">LinkedIn</a></li>
-              <li><a class="chip" data-profile="email">Email</a></li>
-              <li><a class="chip" data-profile="cv" target="_blank" rel="noopener">CV</a></li>
-            </ul>
-          </div>
-        </div>
-        <!-- Photo from PROFILE.photo (hidden if empty) -->
-        <figure class="hero-photo" id="hero-photo"></figure>
-        <!-- Spot for the cube companion (script.js), used when there is no photo; data-cycle = shapes it rotates through -->
-        <div class="voxel-slot" data-shape="code" data-cycle="terminal braces gitbranch chip bug database cloud server lock" aria-hidden="true">
-          <!-- Cube companion: script.js moves it into the .voxel-slot of the section you're in -->
-          <div class="voxel" id="voxel"></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="projects">
-      <div class="wrap section-inner">
-        <div class="section-head"><p class="lvl">01</p><h2>Projects</h2><p class="section-meta" id="projects-meta"></p><div class="voxel-slot" data-shape="computer" aria-hidden="true"></div></div>
-        <div class="projects-body">
-          <!-- PROJECTS with highlight: true rotate in the spotlight carousel; below it every project as a card, filterable by topic -->
-          <div id="projects-spotlight"></div>
-          <div id="projects-all">
-          <!-- prerender:projects -->
-<ul class="static-content" data-prerender><li><h3><a href="https://github.com/PharellJay/RedMAnticheat">RedM Anticheat</a></h3><p>Over 16000 Players have been protected by this server-side driven anticheat for RedM (Red Dead Redemption 2 multiplayer) with 25+ detection modules, hardware-token bans and protected client code.</p><p>Deadeye Anticheat protected some of the biggest RedM community servers, with more than 16,000 players. Detection runs on the server wherever possible, so a modified client can't simply switch it off.</p><p>Every module can be toggled and tuned on its own, with separate log, kick and ban settings, exempt groups and exempt zones, so server owners can fit it to their game modes without false positives.</p><p>Built with: Lua, SQL, JavaScript, HTML</p><p><a href="https://github.com/PharellJay/RedMAnticheat">Source code on GitHub</a></p></li><li><h3><a href="https://github.com/PharellJay/LuaObfuscator">Lua Obfuscator</a></h3><p>A Lua obfuscator written in pure Lua, built around a bytecode virtual machine that turns protected functions into encrypted, per-build randomised bytecode.</p><p>The obfuscator reads Lua with its own lexer and parser and compiles selected functions into a private instruction set, run by an interpreter that is emitted into the output. The original logic of a virtualised function no longer exists as code, only as opaque data.</p><p>Around the VM, a pipeline of source-to-source passes hardens everything else. A round-trip test harness runs the original and the obfuscated program side by side to prove they still behave identically, and an optional web UI runs the whole obfuscator in the browser, with nothing uploaded.</p><p>Built with: Lua, JavaScript</p><p><a href="https://github.com/PharellJay/LuaObfuscator">Source code on GitHub</a> · <a href="https://luaobfuscator.pharelljay.me">Try it out</a></p></li><li><h3><a href="https://github.com/PharellJay/ChessML">ChessML</a></h3><p>A chess engine that teaches itself by self-play, AlphaZero-style, sized to train on an ordinary CPU, with a live dashboard to watch and play against it.</p><p>ChessML only knows the rules of chess. A small residual policy/value network guides a Monte Carlo tree search, plays against itself and learns from the results: the AlphaZero approach, scaled down from months of TPU time to hours on a CPU.</p><p>A local web interface controls the whole process. You can start, pause and resume training, follow losses, throughput and the current self-play game live, measure strength in real Elo against Stockfish and play against any checkpoint.</p><p>Built with: Python, PyTorch, FastAPI, JavaScript</p><p><a href="https://github.com/PharellJay/ChessML">Source code on GitHub</a></p></li><li><h3><a href="https://github.com/PharellJay/MineSweepML">MineSweepML</a></h3><p>A Minesweeper player that teaches itself from its own games, sized to train on a CPU, with a local web interface to create bots, train them live and watch them play.</p><p>A fully convolutional residual network predicts, for every covered cell, the probability that it hides a mine, and clicks the safest one. Every game is labelled by the simulator that knows where the mines are, so a single game is a training example for every covered cell at once. This is learning from self-generated, simulator-labelled data rather than reward-based reinforcement learning, which is what makes it trainable in minutes on a CPU.</p><p>A local web interface runs the whole process: create, fork and manage bots, start, pause and resume training by number of games, by time or until you press stop, and follow loss, win rate and every game in progress live. Any game can be replayed at speeds from 0.25x to 1000x with the network's mine probabilities overlaid, and exported as a GIF.</p><p>Built with: Python, PyTorch, FastAPI, JavaScript</p><p><a href="https://github.com/PharellJay/MineSweepML">Source code on GitHub</a></p></li><li><h3><a href="https://github.com/PharellJay/GBEmulator">Game Boy Emulator</a></h3><p>An original Game Boy (DMG) emulator written from scratch in Rust: load a .gb ROM and play it with video, sound, remappable controls, battery saves and save states.</p><p>The emulator core (CPU, picture and audio units, timer and cartridge mappers) is a standalone Rust crate with no dependencies and no windowing, audio or file I/O. A separate desktop frontend adds the window, sound output, settings and save files.</p><p>Accuracy is checked against well-known community test ROMs: the CPU and timing suites pass completely, and the rendering test matches its reference image pixel for pixel.</p><p>Built with: Rust, egui, cpal</p><p><a href="https://github.com/PharellJay/GBEmulator">Source code on GitHub</a></p></li><li><h3><a href="https://github.com/PharellJay/DecentralisedVPN">Decentralised VPN</a></h3><p>A peer-to-peer VPN with no central server: traffic is routed through two encrypted hops and leaves the internet from another peer's IP.</p><p>Peers find each other through a distributed hash table, without any central server. Your traffic first goes to a relay, then to another peer's exit, so the relay knows who you are but not where you're going, and the exit sees the destination but not you.</p><p>The network works on a &quot;lend to use&quot; principle: you can only route traffic through it while your own machine lends its IP as an exit for others, and once you've agreed to that, it lends automatically after every restart. It installs as two Debian/Ubuntu packages: a background service that does the networking, and a desktop app with a tray icon to control it, no terminal or sudo needed.</p><p>Built with: Rust, libp2p, Tokio, Noise Protocol, Tauri, nftables</p><p><a href="https://github.com/PharellJay/DecentralisedVPN">Source code on GitHub</a></p></li><li><h3><a href="https://github.com/PharellJay/MyWebsite">My Website</a></h3><p>This portfolio, built from scratch in plain HTML, CSS and JavaScript, with all content in a single data file.</p><p>No framework and no build step: everything you see is rendered by one script from a single data file, so adding a new project or paper takes a few lines.</p><p>The focus was on a clean, fast page that works just as well on a phone as on a large screen, with a few playful details along the way.</p><p>Built with: HTML, CSS, JavaScript</p><p><a href="https://github.com/PharellJay/MyWebsite">Source code on GitHub</a></p></li><li><h3><a href="https://github.com/PharellJay/DiscordMusicbot">Discord Music Bot</a></h3><p>A music bot for our Discord server: play songs from YouTube or Spotify and control the shared queue with slash commands or buttons.</p><p>Paste a YouTube or Spotify link, or just type the name of a song, and everyone in the voice channel can manage the queue together.</p><p>Spotify doesn't allow bots to stream its music, so the bot uses Spotify only to find the right track and then plays the official audio from YouTube Music.</p><p>Built with: Python, discord.py, yt-dlp, Spotify API</p><p><a href="https://github.com/PharellJay/DiscordMusicbot">Source code on GitHub</a></p></li><li><h3><a href="https://github.com/PharellJay/NotebookLMDiscordBot">NotebookLM Discord Bot</a></h3><p>A Discord bot that lets everyone on a server ask questions of shared Google NotebookLM notebooks, add sources and build up notes together.</p><p>Link a channel to a notebook and anyone in it can ask with /ask or just mention the bot. The answer is posted in the channel with numbered citations, so the whole group sees it and can follow up. Each channel and thread keeps its own conversation, so side questions don't get mixed into the main one.</p><p>NotebookLM has no official API for asking questions, so the bot uses the unofficial notebooklm-py library, logged in as a dedicated Google account. All NotebookLM access goes through a single module, which turns its errors into friendly messages.</p><p>Built with: Python, discord.py, NotebookLM</p><p><a href="https://github.com/PharellJay/NotebookLMDiscordBot">Source code on GitHub</a></p></li><li><h3><a href="https://github.com/PharellJay/Gitcheck">Gitcheck</a></h3><p>A small command-line tool that finds every git repository inside a folder and shows the status of each one at a glance.</p><p>Point it at a folder and it finds every git repository inside, at any depth, then prints one line per clean repo and the full status for any that need attention. It's a quick way to spot uncommitted work or unpushed commits across all your projects at once.</p><p>Every repo is fetched first, in parallel, so ahead/behind is up to date. Fetching never touches your files or branches.</p><p>Built with: Bash, Git</p><p><a href="https://github.com/PharellJay/Gitcheck">Source code on GitHub</a></p></li><li><h3><a href="https://github.com/PharellJay/LanguagePracticeTool">Language Practice Tool</a></h3><p>Practise the everyday sentences and words you actually need, in any language pair, with read-aloud and spaced repetition.</p><p>Pick the language you speak and the one you want to learn. All content is written once in English and translated on demand by a self-hosted LibreTranslate server, so any language pair works without extra content.</p><p>Spaced repetition decides what comes next, so you don't see the same item over and over, but everything comes back often enough to stick.</p><p>Built with: JavaScript, HTML, CSS, LibreTranslate</p><p><a href="https://github.com/PharellJay/LanguagePracticeTool">Source code on GitHub</a></p></li><li><h3><a href="https://github.com/PharellJay/Flashcards">Flashcards</a></h3><p>A keyboard-friendly flashcard app for the terminal, with nested folders and decks you can share as a short code.</p><p>Public flashcard apps tend to be full of paywalls and ads, so I built my own: organise cards in nested folders, study them and share whole folders with friends.</p><p>A folder, with all its subfolders, can be exported as one line of text that anyone can paste into the app to get the same cards.</p><p>Built with: Python, Textual, JSON</p><p><a href="https://github.com/PharellJay/Flashcards">Source code on GitHub</a></p></li><li><h3><a href="https://github.com/PharellJay/Questlog">Questlog</a></h3><p>A to-do list disguised as an RPG quest journal in the terminal, with XP, levels and a JRPG-style dashboard.</p><p>Organise tasks into nested questlines with due dates and priorities, see today and the week ahead at a glance, and earn XP and levels for every quest you complete.</p><p>Underneath the quest words it is a full task tracker, and whole questlines can be shared with friends through a short code.</p><p>Built with: Python, Textual, JSON</p><p><a href="https://github.com/PharellJay/Questlog">Source code on GitHub</a></p></li></ul>
-<!-- /prerender:projects -->
-        </div>
-          <!-- GitHub profile card (avatar, name, live stats) for the PROFILE.github account (script.js) -->
-          <div id="github-card"></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="coursework">
-      <div class="wrap section-inner">
-        <div class="section-head"><p class="lvl">02</p><h2>Coursework</h2><p class="section-meta" id="coursework-meta"></p><div class="voxel-slot" data-shape="cap" aria-hidden="true"></div></div>
-        <!-- PROJECTS with coursework: true (coursework at Hochschule Heilbronn, TechCampus Sontheim, Software Engineering B.Sc.), one large card each (script.js) -->
-        <div class="coursework-list" id="coursework-list">
-          <!-- prerender:coursework -->
-<ul class="static-content" data-prerender><li><h3><a href="https://github.com/PharellJay/NPCWorkshop">NPC Workshop</a></h3><p>Design Thinking · SEB</p><p>A browser game that teaches students logic gates: repair a game's broken NPCs by wiring sensors, gates and actions, no coding needed. Built through a full Design Thinking process, from interviews to a playable prototype.</p><p>Built with: JavaScript, HTML, CSS, SVG</p><p><a href="https://github.com/PharellJay/NPCWorkshop">Source code on GitHub</a> · <a href="https://npcworkshop.pharelljay.me">Live demo</a> · <a href="projects/npc-workshop.html">Read the case study</a></p></li><li><h3><a href="https://github.com/PharellJay/CampusRide">CampusRide</a></h3><p>GSE1 · SEB</p><p>A carpooling app for students and staff of one university, taken from a first idea to a clickable prototype: scope statement, a product backlog of 66 user stories, 10 usage scenarios and 53 mobile mock-ups.</p><p>Built with: Requirements, User Stories, HTML, CSS, JavaScript</p><p><a href="https://github.com/PharellJay/CampusRide">Source code on GitHub</a> · <a href="https://campusride.pharelljay.me">Try the prototype</a> · <a href="projects/campusride.html">Read the case study</a></p></li></ul>
-<!-- /prerender:coursework -->
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="research">
-      <div class="wrap section-inner">
-        <div class="section-head"><p class="lvl">03</p><h2>Scientific work</h2><p class="section-meta" id="papers-meta"></p><div class="voxel-slot" data-shape="paper" aria-hidden="true"></div></div>
-        <div class="stack-list" id="papers-list">
-          <!-- prerender:papers -->
-<ul class="static-content" data-prerender><li><h3><a href="papers/wird-eine-kuenstliche-intelligenz-irgendwann-wie-ein-mensch-sein.pdf">Wird eine künstliche Intelligenz irgendwann wie ein Mensch sein?</a></h3><p>Facharbeit · Philosophy · 2023 · Dormagen</p><p>Will an AI ever be like a human? The paper weighs Nagel's double-aspect theory, Searle's Chinese Room, functionalism and the Turing test, and uses Kant to ask how we should deal with AI. Conclusion: AI will soon imitate humans convincingly, but a truly human AI with real feelings is still far off. (Written in German.)</p></li></ul>
-<!-- /prerender:papers -->
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="stack">
-      <div class="wrap section-inner">
-        <div class="section-head"><p class="lvl">04</p><h2>Stack</h2><p class="section-meta" id="stack-meta"></p><div class="voxel-slot" data-shape="toolbox" aria-hidden="true"></div></div>
-        <!-- TECH_STACK, one row per group (script.js) -->
-        <div class="stack-rows" id="stack-list">
-          <!-- prerender:stack -->
-<ul class="static-content" data-prerender><li><h3>Languages</h3><p>Java, Python, Lua, C, C++, JavaScript, SQL</p></li><li><h3>Tools</h3><p>Git, Linux, Docker, IntelliJ, VS Code</p></li><li><h3>Web &amp; Frameworks</h3><p>HTML &amp; CSS, React, Node.js, Spring Boot</p></li><li><h3>Concepts</h3><p>OOP, Design Patterns, Agile / Scrum, Testing, UML</p></li><li><h3>Game Dev</h3><p>Unity, Godot, Cfx.re (FiveM / RedM)</p></li></ul>
-<!-- /prerender:stack -->
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="education">
-      <div class="wrap section-inner">
-        <div class="section-head"><p class="lvl">05</p><h2>Education</h2><div class="voxel-slot" data-shape="cap" aria-hidden="true"></div></div>
-        <div class="stack-list" id="education-list">
-          <!-- prerender:education -->
-<ul class="static-content" data-prerender><li><h3>B.Sc. Software Engineering</h3><p>Hochschule Heilbronn · 2026 – present</p><p>Learning how software gets built in practice, from requirements and design to testing and deployment.</p><p>Focus: Software Development, Architecture, Project Management, Quality Assurance</p></li><li><h3>Independent Developer &amp; Server Operator</h3><p>RedM (Red Dead Redemption 2 multiplayer) · 2024 – 2026</p><p>Two years between school and university spent building real things: I ran some of the biggest RedM community servers and developed an anticheat from scratch.</p><p>Focus: Lua, Game Security, Server Administration, Game Design, Team Lead</p></li><li><h3>Abitur</h3><p>Leibniz Gymnasium Dormagen · 2024</p><p>Where I discovered my passion for philosophy and wrote my Facharbeit on whether AI could ever be like a human.</p><p>Focus: Mathematics, Computer Science</p></li><li><h3>Deutsche SchülerAkademie</h3><p>Europäisches Gymnasium Waldenburg · 2023</p><p>Nominated by my school as one of its top students and then selected for this national academy for gifted students. I spent 16 days in the course &quot;Philosophy: Art or Science?&quot;, learning to work scientifically alongside equally curious peers.</p><p>Focus: Philosophy, Academic Work</p></li></ul>
-<!-- /prerender:education -->
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="about">
-      <div class="wrap section-inner">
-        <div class="section-head"><p class="lvl">06</p><h2>About</h2><div class="voxel-slot" data-shape="player" aria-hidden="true"></div></div>
-        <div class="about-text" id="about-body">
-          <!-- prerender:about -->
-<div class="static-content" data-prerender><p>It all started with video games and the question of what actually happens behind them.</p><p>That curiosity is what made me fall in love with programming. I hit plenty of walls early on and ran into problem after problem, but instead of letting that get me down, it pushed me further.</p><h3>What I love</h3><p>Solving hard problems, security (especially in gaming) and performance optimization.</p><h3>Right now</h3><p>Fully focused on my studies at Hochschule Heilbronn, while building projects that don't just look good but deliver real value.</p><h3>Off the keyboard</h3><p>Video games, basketball, reading and music.</p><h3>My other passion: philosophy</h3><p>In upper school I discovered philosophy, and since then I engage with life's big questions every day, whether that's thinking things through on my own, exploring the great philosophers of history or getting into a good debate.</p></div>
-<!-- /prerender:about -->
-        </div>
-      </div>
-    </section>
-
-    <section class="section contact" id="contact">
-      <div class="wrap section-inner">
-        <div class="section-head"><p class="lvl">07</p><h2>Contact</h2><div class="voxel-slot" data-shape="envelope" aria-hidden="true"></div></div>
-        <!-- Status badge (PROFILE.status), CONTACT.text as the headline, links -->
-        <div class="contact-panel">
-          <span class="status-badge"></span>
-          <p class="contact-text" id="contact-text"></p>
-          <ul class="chips rule-top">
-            <li><a class="chip" data-profile="email" data-show-value>Email</a></li>
-            <li><a class="chip" data-profile="linkedin" target="_blank" rel="noopener">LinkedIn</a></li>
-            <li><a class="chip" data-profile="cv" target="_blank" rel="noopener">CV</a></li>
-            <li><a class="chip" data-profile="github" target="_blank" rel="noopener">GitHub</a></li>
-            <li><a class="chip" data-profile="kofi" target="_blank" rel="noopener">Support on Ko-fi</a></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="wrap footer-inner">
-      <p>© <span id="year"></span> <span id="footer-name">Pharell Jay Jeyakumar</span></p>
-      <!-- Plain links to the live projects (the project cards are built by script.js, these work without it) -->
-      <p class="footer-live">Try live:
-        <a href="https://luaobfuscator.pharelljay.me/">Lua Obfuscator</a> ·
-        <a href="https://npcworkshop.pharelljay.me/">NPC Workshop</a> ·
-        <a href="https://campusride.pharelljay.me/">CampusRide</a></p>
-      <div class="footer-links">
-        <a href="https://ko-fi.com/pharelljay10" target="_blank" rel="noopener">Buy me a coffee</a>
-        <a href="imprint.html">Imprint</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Project details (filled by script.js from PROJECTS: details, highlights, tech) -->
-  <dialog class="details-dialog" id="details-dialog" aria-labelledby="details-title">
-    <div class="details-header">
-      <p class="quest-label">Project details</p>
-      <button type="button" class="btn btn-sm" id="details-close">Close</button>
-    </div>
-    <div class="details-body" id="details-body"></div>
-  </dialog>
-
-  <!-- PDF viewer -->
-  <dialog class="pdf-dialog" id="pdf-dialog" aria-labelledby="pdf-title">
-    <div class="pdf-header">
-      <p id="pdf-title"></p>
-      <div class="pdf-actions">
-        <a class="btn" id="pdf-open" target="_blank" rel="noopener">Open in new tab</a>
-        <button type="button" class="btn" id="pdf-close">Close</button>
-      </div>
-    </div>
-    <iframe id="pdf-frame" title="PDF document"></iframe>
-  </dialog>
-
-  <!-- Bump the ?v= numbers after editing a file so browsers load the new version instead of a cached one -->
-  <script src="data.js?v=43"></script>
-  <script src="script.js?v=53"></script>
+<div id="app">
+<a class="skip" href="#main">Skip to content</a><header class="mtop"><a class="mbrand" href="#about"><svg class="mark" viewBox="0 0 18 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 2h2v1H3zM2 3h2v1H2zM1 4h2v1H1zM0 5h2v2H0zM1 7h2v1H1zM2 8h2v1H2zM3 9h2v1H3zM10 0h2v2h-2zM9 2h2v2H9zM8 4h2v2H8zM7 6h2v2H7zM6 8h2v2H6zM5 10h2v2H5zM13 2h2v1h-2zM14 3h2v1h-2zM15 4h2v1h-2zM16 5h2v2h-2zM15 7h2v1h-2zM14 8h2v1h-2zM13 9h2v1h-2z"/></svg><span class="name">Pharell Jay Jeyakumar</span></a><div class="tb-actions"><a class="btn accent" href="#contact" aria-label="E-Mail"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="t">E-Mail</span></a><a class="btn" href="https://github.com/PharellJay" target="_blank" rel="noopener" aria-label="GitHub"><svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg><span class="t">GitHub</span></a><a class="btn" href="https://www.linkedin.com/in/pharell-jay-jeyakumar/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg><span class="t">LinkedIn</span></a></div><div class="lang" role="group" aria-label="Language"><button type="button" data-set-lang="de" lang="de" aria-pressed="false">DE</button><button type="button" data-set-lang="en" lang="en" aria-pressed="true">EN</button></div><button class="mmenu" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><i></i><i></i></button><nav class="mnav" id="mnav" aria-label="Sections"><a href="#about" data-for="about">About</a><a href="#work" data-for="work">Work</a><a href="#coursework" data-for="coursework">Coursework</a><a href="#path" data-for="path">Experience</a><a href="#paper" data-for="paper">Paper</a><a href="#skills" data-for="skills">Skills</a><a href="#contact" data-for="contact">Contact</a></nav></header><div class="layout"><aside><p class="status">Open to internships &amp; working student roles</p><h1>Pharell Jay<br>Jeyakumar</h1><p class="role">Software Engineering student at Hochschule Heilbronn</p><p class="intro">I want to know how things work under the hood, so I build them myself, from scratch.</p><p class="where">Heilbronn · German, English</p><nav class="toc" aria-label="Sections"><a href="#about" data-for="about">About</a><a href="#work" data-for="work">Work</a><a href="#coursework" data-for="coursework">Coursework</a><a href="#path" data-for="path">Experience</a><a href="#paper" data-for="paper">Paper</a><a href="#skills" data-for="skills">Skills</a><a href="#contact" data-for="contact">Contact</a></nav><div class="side-bottom"><div class="companion" id="companion" aria-hidden="true"></div></div></aside><main id="main" tabindex="-1"><section id="about" data-shape="person"><div class="sec-head"><h2>About</h2></div><p class="lead">It all started with <em>video games</em> and the question of what actually happens behind them.</p><p class="about-p">That curiosity is what made me fall in love with programming. I hit plenty of walls early on, but instead of letting that get me down, it pushed me further. Off the keyboard: basketball, reading and music.</p><div class="about-cards"><article><h3>What I love</h3><p>Solving hard problems, security (especially in gaming) and performance optimization.</p></article><article><h3>Right now</h3><p>Fully focused on my studies, while building projects that deliver real value.</p></article><article class="wide"><h3>My other passion: philosophy</h3><p>In upper school I discovered philosophy, and since then I engage with life's big questions every day, whether thinking things through on my own, exploring the great philosophers or getting into a good debate.</p><a href="#paper">Read my paper on AI and humanity →</a></article></div></section><section id="work" data-shape="computer"><div class="sec-head"><h2>Selected work</h2><p>4 of 15</p></div><article class="flagship"><div class="flag-top"><figure class="how"><figcaption class="how-cap">How the anticheat protects a server</figcaption><ol><li><b>01</b><span>A player acts in the game</span></li><li><b>02</b><span>The server checks with 25+ modules whether that's possible</span></li><li class="hit"><b>03</b><span>Suspicious? Depending on the module: log, kick or ban</span></li><li class="ban"><b>04</b><span>The ban covers license, Steam, Discord, IP and hardware</span><span class="ids"><i>License</i><i>Steam</i><i>Discord</i><i>IP</i><i>HWID</i></span></li></ol></figure><div class="flag-intro"><div class="meta"><span class="tag">Game security</span><span class="tag">2024 – 2026</span></div><h3>RedM Anticheat</h3><p class="plain">Protection software for my own servers, including the world's biggest PvP server for Red Dead Redemption 2: it detects cheaters and bans them for good, even when they make a new account.</p><div class="stats"><div><b>16,000+</b><span>players protected</span></div><div><b>25+</b><span>protection modules</span></div></div><div class="links"><a class="btn accent" href="projects/redm.html">Read case study</a><a class="btn" href="https://github.com/PharellJay/RedMAnticheat" target="_blank" rel="noopener">View code</a></div></div></div><div class="flag-cols"><div><h4>What I built</h4><ul class="kv"><li><b>Server-side</b><span>Cheats can't switch the checks off</span></li><li><b>Lasting bans</b><span>Tied to hardware, Steam, Discord and IP</span></li><li><b>Configurable</b><span>Every module tunable on its own</span></li></ul></div><div><h4>What it taught me</h4><ul class="kv"><li><b>Leadership</b><span>A team of up to 17 people</span></li><li><b>Organisation</b><span>Five roles, tiered support</span></li><li><b>Care</b><span>No false bans, test first</span></li><li><b>Pressure</b><span>Decide fast, weigh the fallout</span></li></ul></div></div><details class="tech"><summary>Technical details for developers</summary><ul class="dots"><li>25+ detection modules: godmode, invisibility, teleport, freecam, killaura, triggerbot, enlarged hitboxes, infinite ammo, injected resources and more</li><li>Persistent MySQL bans matched on license, Steam, Discord, IP and hardware tokens</li><li>Built-in clientloader: client code is sent at runtime and executed in memory only</li><li>Discord integration and stealth mode</li></ul><div class="chips"><span class="chip">Lua</span><span class="chip">SQL</span><span class="chip">JavaScript</span><span class="chip">HTML</span></div></details></article><div class="features"><article class="feature"><figure class="shot"><img src="assets/projects/lua-obfuscator-web.webp" alt="The obfuscator's web UI: preset and pass settings on the left, an example file obfuscated in the browser with its build log on the right" width="1145" height="796" loading="lazy" decoding="async"></figure><div class="txt"><div class="meta"><span class="tag">Security</span></div><h3>Lua Obfuscator</h3><p class="plain">Makes Lua programs unreadable so nobody can copy or change the code. Can run entirely in the browser.</p><p class="result"><b>Result</b><span>All 41 test programs behave exactly as before after obfuscation.</span></p><ul class="dots"><li>Its own compiler and virtual machine, all in pure Lua</li><li>A test harness proves the output behaves exactly like the original</li></ul><details><summary>Technical details</summary><ul class="dots"><li>Lexer, Parser, IR, VM-Compiler</li><li>Per-build permuted opcodes, encrypted constants</li><li>Control-Flow-Flattening, Anti-Tamper</li></ul><div class="chips"><span class="chip">Lua</span><span class="chip">JavaScript</span></div></details><div class="links"><a class="btn accent" href="https://luaobfuscator.pharelljay.me" target="_blank" rel="noopener">Try it out</a><a class="btn" href="https://github.com/PharellJay/LuaObfuscator" target="_blank" rel="noopener">GitHub</a></div></div></article><article class="feature"><figure class="shot"><img src="assets/projects/chessml-play.webp" alt="ChessML's dashboard in play mode: a chess board on the left, the engine's candidate moves with visits and values on the right" width="1360" height="745" loading="lazy" decoding="async"></figure><div class="txt"><div class="meta"><span class="tag">AI</span></div><h3>ChessML</h3><p class="plain">A chess AI that only knows the rules and teaches itself to play, on an ordinary PC instead of a data centre.</p><p class="result"><b>Result</b><span>Trained from nothing but the rules to around 1,300 Elo in 23 hours on a laptop, measured against Stockfish.</span></p><ul class="dots"><li>The AlphaZero approach, scaled from months on special hardware to hours on a PC</li><li>Live dashboard: follow the training and play against the AI yourself</li></ul><details><summary>Technical details</summary><ul class="dots"><li>Residual network (~266k params) with batched MCTS</li><li>Multi-process pipeline: self-play, trainer, evaluation</li><li>FastAPI + WebSocket Dashboard</li></ul><div class="chips"><span class="chip">Python</span><span class="chip">PyTorch</span><span class="chip">FastAPI</span><span class="chip">JavaScript</span></div></details><div class="links"><a class="btn" href="https://github.com/PharellJay/ChessML" target="_blank" rel="noopener">GitHub</a></div></div></article><article class="feature"><figure class="shot"><img class="pixel" src="assets/projects/gb-emulator-tetris.png" alt="A game of Tetris running in the emulator: a T piece falling onto a small stack, score 114, level 0" width="640" height="576" loading="lazy" decoding="async"></figure><div class="txt"><div class="meta"><span class="tag">Systems</span></div><h3>Game Boy Emulator</h3><p class="plain">The original Game Boy, rebuilt in software from scratch.</p><p class="result"><b>Result</b><span>Original games like Tetris run on the computer, with picture, sound and save files.</span></p><ul class="dots"><li>Passes every community CPU and timing test, pixel-exact graphics</li><li>Cleanly split: a dependency-free core, the interface separate</li></ul><details><summary>Technical details</summary><ul class="dots"><li>Sharp LR35902 CPU, Blargg cpu_instrs / instr_timing / mem_timing</li><li>dmg-acid2, APU, MBC1/3/5</li><li>egui, cpal, clippy, rustfmt</li></ul><div class="chips"><span class="chip">Rust</span><span class="chip">egui</span><span class="chip">cpal</span></div></details><div class="links"><a class="btn" href="https://github.com/PharellJay/GBEmulator" target="_blank" rel="noopener">GitHub</a></div></div></article></div><details class="more"><summary><div><b>9 more projects</b><br><span class="hint">Side projects, tools and experiments</span></div></summary><div class="more-body"><div class="group"><h4>Networking &amp; AI</h4><div><div class="row"><a class="name" href="https://github.com/PharellJay/DecentralisedVPN" target="_blank" rel="noopener">Decentralised VPN</a><span class="stack">Rust · libp2p · Tauri</span><p>A VPN with no central server: traffic runs encrypted through two other users.</p></div><div class="row"><a class="name" href="https://github.com/PharellJay/MineSweepML" target="_blank" rel="noopener">MineSweepML</a><span class="stack">Python · PyTorch</span><p>Learns from its own games and wins 45% of Expert boards, nearly as often as a rule-based solver (50%).</p></div></div></div><div class="group"><h4>Bots</h4><div><div class="row"><a class="name" href="https://github.com/PharellJay/DiscordMusicbot" target="_blank" rel="noopener">Discord Music Bot</a><span class="stack">Python</span><p>Music from YouTube or Spotify, controlled together.</p></div><div class="row"><a class="name" href="https://github.com/PharellJay/NotebookLMDiscordBot" target="_blank" rel="noopener">NotebookLM Discord Bot</a><span class="stack">Python</span><p>Ask shared NotebookLM notebooks right from Discord.</p></div></div></div><div class="group"><h4>Learning &amp; tools</h4><div><div class="row"><a class="name" href="https://github.com/PharellJay/LanguagePracticeTool" target="_blank" rel="noopener">Language Practice Tool</a><span class="stack">JavaScript</span><p>Practise everyday sentences with read-aloud and spaced repetition.</p></div><div class="row"><a class="name" href="https://github.com/PharellJay/Flashcards" target="_blank" rel="noopener">Flashcards</a><span class="stack">Python · Textual</span><p>Terminal flashcards, shareable as a short code.</p></div><div class="row"><a class="name" href="https://github.com/PharellJay/Questlog" target="_blank" rel="noopener">Questlog</a><span class="stack">Python · Textual</span><p>A to-do list as an RPG quest journal.</p></div><div class="row"><a class="name" href="https://github.com/PharellJay/Gitcheck" target="_blank" rel="noopener">Gitcheck</a><span class="stack">Bash</span><p>Shows the status of every git repo in a folder.</p></div><div class="row"><a class="name" href="https://github.com/PharellJay/MyWebsite" target="_blank" rel="noopener">My Website</a><span class="stack">HTML · CSS · JS</span><p>This site, built without a framework.</p></div></div></div></div></details><a class="gh" href="https://github.com/PharellJay" target="_blank" rel="noopener" data-gh-user="PharellJay"><span class="gh-id"><img class="gh-av" src="https://github.com/PharellJay.png?size=96" alt="" width="44" height="44" loading="lazy"><span><b>Pharell Jay Jeyakumar</b><span class="gh-handle">@PharellJay</span></span></span><dl class="gh-stats"><div><dt>Public repos</dt><dd data-gh="repos">—</dd></div><div><dt>Contributions (12 mo)</dt><dd data-gh="contrib">—</dd></div><div><dt>On GitHub since</dt><dd data-gh="since">—</dd></div><div><dt>Last push</dt><dd data-gh="push">—</dd></div></dl><span class="gh-langs" aria-hidden="true"></span><span class="gh-cta">View profile ↗</span></a></section><section id="coursework" data-shape="cap"><div class="sec-head"><h2>Coursework</h2><p>Hochschule Heilbronn · SEB</p></div><div class="course"><article><img src="assets/npc-workshop/game-main-menu.webp" alt="The NPC Workshop main menu: title and pitch, an AND gate lighting a lamp, the Wild West world map and the badges" width="1127" height="796" loading="lazy" decoding="async"><div class="txt"><p class="label">Design Thinking · team of 3</p><h3>NPC Workshop</h3><p>A browser game that teaches students logic gates, no coding needed. From 6 interviews to a playable prototype.</p><div class="links"><a class="btn accent" href="projects/npc-workshop.html">Case study</a><a class="btn" href="https://npcworkshop.pharelljay.me" target="_blank" rel="noopener">Play</a></div></div></article><article><img src="assets/campusride/prototype-search-results.webp" alt="The CampusRide prototype: the list of scenarios, a phone showing three rides to campus, and what happens on this screen" width="1500" height="900" loading="lazy" decoding="async"><div class="txt"><p class="label">GSE1 · team of 3</p><h3>CampusRide</h3><p>A carpooling app for the university, from idea to clickable prototype: 66 user stories, 10 scenarios, 53 screens.</p><div class="links"><a class="btn accent" href="projects/campusride.html">Case study</a><a class="btn" href="https://campusride.pharelljay.me" target="_blank" rel="noopener">Prototype</a></div></div></article></div></section><section id="path" data-shape="server"><div class="sec-head"><h2>Experience &amp; education</h2></div><div class="entry"><p class="when">2026 – now</p><div><h3>B.Sc. Software Engineering <span class="at">· Hochschule Heilbronn</span></h3><p class="desc">How software gets built in practice, from requirements and design to testing and deployment.</p><div class="chips"><span class="chip">Software Development</span><span class="chip">Architecture</span><span class="chip">Project Management</span><span class="chip">Quality Assurance</span></div></div></div><div class="entry"><p class="when">2024 – 2026</p><div><h3>Independent Developer &amp; Server Operator <span class="at">· RedM</span></h3><p class="desc">Two years between school and university spent building real things: I founded two RedM servers, including the world's biggest PvP server, and developed an anticheat from scratch, at peak with a team of 17.</p><p class="grew"><b>Grew in:</b> team leadership, owning a live system, deciding under pressure</p><div class="chips"><span class="chip">Lua</span><span class="chip">Game Security</span><span class="chip">Server Administration</span><span class="chip">Game Design</span><span class="chip">Team Lead</span></div></div></div><div class="entry"><p class="when">2024</p><div><span class="grade">Grade<b>1,2</b></span><h3>Abitur <span class="at">· Leibniz-Gymnasium Dormagen</span></h3><p class="desc">Where I discovered my passion for philosophy and wrote my Facharbeit on whether AI could ever be like a human.</p><div class="chips"><span class="chip">Mathematics</span><span class="chip">Computer Science</span></div></div></div><div class="entry"><p class="when">2023</p><div><h3>Deutsche SchülerAkademie <span class="at">· Europäisches Gymnasium Waldenburg</span></h3><p class="desc">Nominated by my school as one of its top students and then selected for this national academy for gifted students. 16 days in the course “Philosophy: Art or Science?”, learning to work scientifically alongside equally curious peers.</p><div class="chips"><span class="chip">Philosophy</span><span class="chip">Academic Work</span></div></div></div></section><section id="paper" data-shape="paper"><div class="sec-head"><h2>Scientific work</h2></div><article class="paper"><div class="paper-cover" aria-hidden="true"><span>Facharbeit · 2023</span><b>Wird eine künstliche Intelligenz irgendwann wie ein Mensch sein?</b><i></i><i></i><i style="width:70%"></i><i></i><i style="width:85%"></i></div><div><h3>Wird eine künstliche Intelligenz irgendwann wie ein Mensch sein?</h3><p class="sub">Facharbeit · Philosophy · 2023 · 15/15 points (top grade)</p><p class="abs">The paper weighs Nagel's double-aspect theory, Searle's Chinese Room, functionalism and the Turing test, and uses Kant to ask how we should deal with AI. Conclusion: AI will soon imitate humans convincingly, but a truly human AI with real feelings is still far off. (Written in German.)</p><div class="links"><a class="btn accent" href="papers/wird-eine-kuenstliche-intelligenz-irgendwann-wie-ein-mensch-sein.pdf" target="_blank" rel="noopener">Read the paper (PDF)</a></div></div></article></section><section id="skills" data-shape="toolbox"><div class="sec-head"><h2>Skills</h2><p>What I can do, and with what</p></div><div class="caps"><div class="cap"><h3>Secure game and server software</h3><p class="used">RedM Anticheat · Lua Obfuscator</p><p>Detecting tampering and protecting code from being read.</p><div class="chips"><span class="chip">Lua</span><span class="chip">SQL</span></div></div><div class="cap"><h3>AI that teaches itself</h3><p class="used">ChessML · MineSweepML</p><p>Programs that get better by playing themselves.</p><div class="chips"><span class="chip">Python</span><span class="chip">PyTorch</span><span class="chip">FastAPI</span></div></div><div class="cap"><h3>Low-level systems</h3><p class="used">Game Boy Emulator · Decentralised VPN</p><p>Recreating hardware and routing network traffic securely.</p><div class="chips"><span class="chip">Rust</span><span class="chip">Tokio</span><span class="chip">libp2p</span></div></div><div class="cap"><h3>Web and prototypes</h3><p class="used">NPC Workshop · CampusRide</p><p>From idea to clickable prototype, with users in mind.</p><div class="chips"><span class="chip">JavaScript</span><span class="chip">HTML &amp; CSS</span><span class="chip">Design Thinking</span></div></div></div><div class="techs"><h4>Technologies</h4><div class="trow"><b>Languages</b><div class="chips"><span class="chip">Java</span><span class="chip">Python</span><span class="chip">Lua</span><span class="chip">Rust</span><span class="chip">C</span><span class="chip">C++</span><span class="chip">JavaScript</span><span class="chip">SQL</span><span class="chip">Bash</span></div></div><div class="trow"><b>Frameworks</b><div class="chips"><span class="chip">HTML &amp; CSS</span><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">Spring Boot</span><span class="chip">PyTorch</span><span class="chip">FastAPI</span><span class="chip">Tokio</span><span class="chip">libp2p</span><span class="chip">Tauri</span></div></div><div class="trow"><b>Tools</b><div class="chips"><span class="chip">Git</span><span class="chip">Linux</span><span class="chip">Docker</span><span class="chip">IntelliJ</span><span class="chip">VS Code</span></div></div><div class="trow"><b>Concepts</b><div class="chips"><span class="chip">OOP</span><span class="chip">Design Patterns</span><span class="chip">Agile / Scrum</span><span class="chip">Testing</span><span class="chip">UML</span><span class="chip">Design Thinking</span></div></div><div class="trow"><b>Game Dev</b><div class="chips"><span class="chip">Unity</span><span class="chip">Godot</span><span class="chip">Cfx.re (FiveM / RedM)</span></div></div></div></section><section id="contact" data-shape="mail"><div class="contact"><h2>Let's talk</h2><p>Email or LinkedIn are the best ways to reach me. I'm open to internships and working student roles.</p><a class="mail" href="mailto:contact@pharelljay.me" data-copy="contact@pharelljay.me">contact@pharelljay.me <small>click to copy</small></a><div class="links"><a class="btn" href="https://github.com/PharellJay" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://www.linkedin.com/in/pharell-jay-jeyakumar/" target="_blank" rel="noopener">LinkedIn</a></div></div></section><footer class="foot"><span>© 2026 Pharell Jay Jeyakumar</span><nav aria-label="Legal"><a href="imprint.html">Imprint</a><a href="privacy.html">Privacy</a><a href="https://ko-fi.com/pharelljay10" target="_blank" rel="noopener">Ko-fi</a></nav></footer></main></div>
+</div>
+<script src="data.js?v=60" defer></script>
+<script src="render.js?v=60" defer></script>
+<script src="script.js?v=60" defer></script>
 </body>
 </html>

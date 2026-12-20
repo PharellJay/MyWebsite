@@ -1,18 +1,65 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://pharelljay.me/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pharelljay.me/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pharelljay.me/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pharelljay.me/"/>
+  </url>
+  <url>
+    <loc>https://pharelljay.me/de/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pharelljay.me/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pharelljay.me/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pharelljay.me/"/>
+  </url>
+  <url>
+    <loc>https://pharelljay.me/projects/redm.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pharelljay.me/projects/redm.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pharelljay.me/de/projects/redm.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pharelljay.me/projects/redm.html"/>
+  </url>
+  <url>
+    <loc>https://pharelljay.me/de/projects/redm.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pharelljay.me/projects/redm.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pharelljay.me/de/projects/redm.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pharelljay.me/projects/redm.html"/>
   </url>
   <url>
     <loc>https://pharelljay.me/projects/npc-workshop.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pharelljay.me/projects/npc-workshop.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pharelljay.me/de/projects/npc-workshop.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pharelljay.me/projects/npc-workshop.html"/>
+    <image:image><image:loc>https://pharelljay.me/assets/npc-workshop/game-main-menu.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://pharelljay.me/de/projects/npc-workshop.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pharelljay.me/projects/npc-workshop.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pharelljay.me/de/projects/npc-workshop.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pharelljay.me/projects/npc-workshop.html"/>
     <image:image><image:loc>https://pharelljay.me/assets/npc-workshop/game-main-menu.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://pharelljay.me/projects/campusride.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pharelljay.me/projects/campusride.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pharelljay.me/de/projects/campusride.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pharelljay.me/projects/campusride.html"/>
+    <image:image><image:loc>https://pharelljay.me/assets/campusride/prototype-search-results.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://pharelljay.me/de/projects/campusride.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pharelljay.me/projects/campusride.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pharelljay.me/de/projects/campusride.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pharelljay.me/projects/campusride.html"/>
     <image:image><image:loc>https://pharelljay.me/assets/campusride/prototype-search-results.webp</image:loc></image:image>
   </url>
   <url>

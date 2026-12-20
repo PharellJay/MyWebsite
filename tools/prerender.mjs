@@ -1,208 +1,140 @@
 #!/usr/bin/env node
 /*
- * Writes the content of data.js into the HTML pages as plain HTML and as structured data (JSON-LD),
- * so search engines, AI crawlers and link previews that don't run JavaScript still see every project,
- * paper and case study. script.js removes the plain version and renders the full one as before.
+ * Builds every content page from data.js, finished and in both languages, so visitors, search engines,
+ * AI crawlers and link previews see the whole page before (or without) any JavaScript:
+ *
+ *   index.html                 English home page        de/index.html                 German home page
+ *   projects/KEY.html          English case studies     de/projects/KEY.html          German case studies
+ *   sitemap.xml                every page with its other-language version
+ *
+ * Each page gets its title, description, link-preview tags, hreflang links to its other-language version
+ * and structured data (JSON-LD). The visible content comes from render.js, the same code script.js uses
+ * when a visitor switches language.
  *
  *   node tools/prerender.mjs
  *
- * Run it after editing data.js. It only rewrites the parts between <!-- prerender:NAME --> and
- * <!-- /prerender:NAME --> markers; no dependencies, nothing to install.
+ * Run it after editing data.js or render.js. No dependencies, nothing to install.
  */
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const SITE = "https://pharelljay.me/";
+const read = (f) => readFileSync(join(ROOT, f), "utf8");
 
-// data.js declares its blocks with const, so they are read back as the script's last expression
-const NAMES = ["PROFILE", "PROJECTS", "PAPERS", "ABOUT", "TECH_STACK", "EDUCATION", "CONTACT", "CASE_STUDIES"];
-const source = readFileSync(join(ROOT, "data.js"), "utf8");
-const data = vm.runInNewContext(`${source}\n;({ ${NAMES.map((n) => `${n}: typeof ${n} !== "undefined" ? ${n} : undefined`).join(", ")} })`);
-const { PROFILE = {}, PROJECTS = [], PAPERS = [], ABOUT = {}, TECH_STACK = [], EDUCATION = [], CASE_STUDIES = {} } = data;
+// Version for the browser cache: raise it when styles.css, script.js, render.js or data.js change
+const V = 60;
 
-/* ---------- helpers ---------- */
-const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+// data.js and render.js declare their blocks with const/var: run both in one context and read them back
+const NAMES = ["SITE", "PROFILE", "ABOUT", "PROJECT_GROUPS", "PROJECTS", "EDUCATION", "PAPERS", "SKILLS", "CONTACT", "CASE_STUDIES", "Render"];
+const ctx = vm.createContext({});
+vm.runInContext(`${read("data.js")}\n${read("render.js")}\n;globalThis.__out = { ${NAMES.join(", ")} };`, ctx);
+const { SITE, PROFILE, PROJECTS, EDUCATION, PAPERS, CASE_STUDIES, Render } = ctx.__out;
+const { tr, esc } = Render;
+
+const BASE = SITE.url; // https://pharelljay.me/
+const LANGS = ["en", "de"];
+const LOCALE = { en: "en_US", de: "de_DE" };
+const abs = (path) => (/^[a-z]+:/i.test(path) ? path : BASE + path.replace(/^\//, ""));
 const plain = (s) => String(s ?? "").replace(/\*/g, "");
-const abs = (path) => (/^[a-z]+:/i.test(path) ? path : SITE + path.replace(/^\//, ""));
-const rel = (path, prefix) => (/^([a-z]+:|\/|#)/i.test(path) ? path : prefix + path);
-const link = (href, text) => `<a href="${esc(href)}">${esc(text)}</a>`;
-const p = (text) => (text ? `<p>${esc(plain(text))}</p>` : "");
-const list = (items, tag = "ul") => (items?.length ? `<${tag}>${items.map((i) => `<li>${i}</li>`).join("")}</${tag}>` : "");
+const today = new Date().toISOString().slice(0, 10);
 
-function replaceBlock(html, name, content, file) {
-  const re = new RegExp(`(<!-- prerender:${name} -->)[\\s\\S]*?(<!-- /prerender:${name} -->)`);
-  if (!re.test(html)) throw new Error(`${file}: marker "prerender:${name}" not found`);
-  return html.replace(re, `$1\n${content}\n$2`);
-}
+// where each page lives, per language
+const homePath = (lang) => (lang === "en" ? "" : "de/");
+const casePath = (key, lang) => `${lang === "en" ? "" : "de/"}projects/${key}.html`;
+const caseKeys = PROJECTS.filter((p) => p.caseStudy).map((p) => p.caseStudy.match(/projects\/(.+)\.html$/)?.[1]).filter((k) => k && CASE_STUDIES[k]);
 
+/* ---------- structured data ---------- */
+const PERSON_ID = `${BASE}#person`;
+const sameAs = [PROFILE.github, PROFILE.linkedin, PROFILE.kofi].filter(Boolean);
 const jsonLd = (graph) =>
   `<script type="application/ld+json">\n${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }, null, 2).replace(/</g, "\\u003c")}\n</script>`;
 
-const PERSON_ID = `${SITE}#person`;
-const sameAs = [PROFILE.github, PROFILE.linkedin, PROFILE.kofi].filter(Boolean);
-
-function person() {
-  const uni = EDUCATION.find((e) => e.icon === "university");
-  const schools = EDUCATION.filter((e) => e.icon === "school" && e.title === "Abitur");
+function person(lang) {
+  const uni = EDUCATION.find((e) => e.type === "university");
+  const school = EDUCATION.find((e) => e.type === "school");
   return {
     "@type": "Person",
     "@id": PERSON_ID,
     name: PROFILE.name,
-    url: SITE,
+    url: BASE,
     image: abs("og-image.png"),
-    jobTitle: "Software Engineering Student",
-    description: plain(PROFILE.tagline),
+    jobTitle: lang === "de" ? "Software-Engineering-Student" : "Software Engineering Student",
+    description: tr(PROFILE.role, lang),
     ...(PROFILE.email ? { email: `mailto:${PROFILE.email}` } : {}),
-    address: { "@type": "PostalAddress", addressLocality: "Heilbronn", addressCountry: "DE" },
-    ...(uni ? { affiliation: { "@type": "CollegeOrUniversity", name: uni.place, url: "https://www.hs-heilbronn.de/" } } : {}),
-    ...(schools.length ? { alumniOf: schools.map((s) => ({ "@type": "EducationalOrganization", name: s.place })) } : {}),
+    address: { "@type": "PostalAddress", addressLocality: PROFILE.location, addressCountry: "DE" },
+    ...(uni ? { affiliation: { "@type": "CollegeOrUniversity", name: tr(uni.at, lang), url: "https://www.hs-heilbronn.de/" } } : {}),
+    ...(school ? { alumniOf: [{ "@type": "EducationalOrganization", name: tr(school.at, lang) }] } : {}),
     knowsLanguage: ["de", "en"],
-    knowsAbout: ["Software Engineering", "Game Security", "Performance Optimization", "Machine Learning", "Philosophy"],
+    knowsAbout: ["Software Engineering", "Game Security", "Machine Learning", "Emulation", "Team Leadership", "Philosophy"],
     sameAs,
   };
 }
 
-/* ---------- home page ---------- */
-function homeJsonLd() {
-  const projects = PROJECTS.map((pr) => ({
+function homeJsonLd(lang) {
+  const url = abs(homePath(lang));
+  const projects = PROJECTS.map((p) => ({
     "@type": "SoftwareSourceCode",
-    name: pr.title,
-    description: plain(pr.description),
-    ...(pr.repo ? { codeRepository: pr.repo } : {}),
-    url: pr.caseStudy ? abs(pr.caseStudy) : pr.demo || pr.repo,
-    ...(pr.tech?.length ? { programmingLanguage: pr.tech } : {}),
-    ...(pr.category ? { keywords: pr.category } : {}),
+    name: p.title,
+    description: tr(p.plain || p.short, lang),
+    ...(p.repo ? { codeRepository: p.repo } : {}),
+    url: p.caseStudy ? abs(casePath(p.caseStudy.match(/projects\/(.+)\.html$/)[1], lang)) : p.demo || p.repo,
+    ...(p.tech?.length ? { programmingLanguage: p.tech } : {}),
     author: { "@id": PERSON_ID },
   }));
   const papers = PAPERS.map((pa) => ({
     "@type": "CreativeWork",
     name: pa.title,
-    genre: `${pa.type} (school research paper), ${pa.subject}`,
-    abstract: plain(pa.abstract),
+    genre: `${pa.type}, ${tr(pa.subject, lang)}`,
+    abstract: tr(pa.abstract, lang),
     inLanguage: "de",
     datePublished: pa.year,
     ...(pa.pdf ? { url: abs(pa.pdf), encodingFormat: "application/pdf" } : {}),
     author: { "@id": PERSON_ID },
   }));
   return jsonLd([
-    { "@type": "WebSite", "@id": `${SITE}#website`, url: SITE, name: PROFILE.name, inLanguage: "en", publisher: { "@id": PERSON_ID } },
+    { "@type": "WebSite", "@id": `${BASE}#website`, url: BASE, name: PROFILE.name, inLanguage: ["en", "de"], publisher: { "@id": PERSON_ID } },
     {
       "@type": "ProfilePage",
-      "@id": `${SITE}#profilepage`,
-      url: SITE,
-      name: `${PROFILE.name} · Software Engineering Student`,
-      isPartOf: { "@id": `${SITE}#website` },
+      "@id": `${url}#profilepage`,
+      url,
+      name: tr(SITE.title, lang),
+      inLanguage: lang,
+      isPartOf: { "@id": `${BASE}#website` },
       mainEntity: { "@id": PERSON_ID },
       hasPart: [...projects, ...papers],
     },
-    person(),
+    person(lang),
   ]);
 }
 
-// Coursework at Hochschule Heilbronn (coursework: true) has its own section on the home page
-function projectItems(list) {
-  return list.map((pr) => {
-    const links = [
-      pr.repo && link(pr.repo, "Source code on GitHub"),
-      pr.demo && link(pr.demo, pr.demoLabel || "Live demo"),
-      pr.caseStudy && link(pr.caseStudy, "Read the case study"),
-    ].filter(Boolean);
-    return `<li><h3>${pr.repo ? link(pr.repo, pr.title) : esc(pr.title)}</h3>${pr.course ? p(pr.course) : ""}${p(pr.description)}${(pr.details || []).map(p).join("")}` +
-      `${pr.tech?.length ? `<p>Built with: ${esc(pr.tech.join(", "))}</p>` : ""}${links.length ? `<p>${links.join(" · ")}</p>` : ""}</li>`;
-  });
-}
-
-function homeProjects() {
-  return `<ul class="static-content" data-prerender>${projectItems(PROJECTS.filter((pr) => !pr.coursework)).join("")}</ul>`;
-}
-
-function homeCoursework() {
-  return `<ul class="static-content" data-prerender>${projectItems(PROJECTS.filter((pr) => pr.coursework)).join("")}</ul>`;
-}
-
-function homePapers() {
-  const items = PAPERS.map((pa) =>
-    `<li><h3>${pa.pdf ? link(pa.pdf, pa.title) : esc(pa.title)}</h3><p>${esc([pa.type, pa.subject, pa.year, pa.school].filter(Boolean).join(" · "))}</p>${p(pa.abstract)}</li>`);
-  return `<ul class="static-content" data-prerender>${items.join("")}</ul>`;
-}
-
-function homeStack() {
-  const items = TECH_STACK.map((g) => `<li><h3>${esc(g.group)}</h3><p>${esc((g.items || []).join(", "))}</p></li>`);
-  return `<ul class="static-content" data-prerender>${items.join("")}</ul>`;
-}
-
-function homeEducation() {
-  const items = EDUCATION.map((e) =>
-    `<li><h3>${esc(e.title)}</h3><p>${esc([e.place, e.date].filter(Boolean).join(" · "))}</p>${p(e.description)}` +
-    `${e.focus?.length ? `<p>Focus: ${esc(e.focus.join(", "))}</p>` : ""}</li>`);
-  return `<ul class="static-content" data-prerender>${items.join("")}</ul>`;
-}
-
-function homeAbout() {
-  const cards = (ABOUT.cards || []).map((c) => `<h3>${esc(c.title)}</h3>${p(c.text)}`).join("");
-  return `<div class="static-content" data-prerender>${p(ABOUT.lead)}${(ABOUT.paragraphs || []).map(p).join("")}${cards}</div>`;
-}
-
-/* ---------- case study pages ---------- */
-function block(b, prefix) {
-  const title = b.title ? `<h4>${esc(b.title)}</h4>` : "";
-  switch (b.type) {
-    case "text": return title + (b.paragraphs || []).map(p).join("");
-    case "stats": return title + list(b.items.map((s) => `${esc(s.value)} ${esc(s.label)}`));
-    case "cards": return title + list(b.items.map((c) => `<strong>${esc(c.title)}</strong>${c.badge ? ` (${esc(c.badge)})` : ""}: ${esc(c.text)}`));
-    case "quote": return title + `<blockquote><p>${b.label ? `<strong>${esc(b.label)}:</strong> ` : ""}${esc(b.text)}</p></blockquote>`;
-    case "list": return title + p(b.intro) + list(b.items.map(esc), "ol");
-    case "flow": return title + list(b.items.map(esc), "ol");
-    case "steps": return title + list(b.items.map((s) => `<strong>${esc(s.title)}</strong>: ${esc(s.text)}`), "ol");
-    case "figure": return title + `<figure><img src="${esc(rel(b.src, prefix))}" alt="${esc(b.alt)}" loading="lazy">` +
-      `${b.caption ? `<figcaption>${esc(b.caption)}${b.pdf ? ` ${link(rel(b.pdf, prefix), "Open the PDF")}` : ""}</figcaption>` : ""}</figure>`;
-    case "gallery": return title + p(b.caption) + list(b.items.map((it) => esc(it.alt))) + (b.pdf ? `<p>${link(rel(b.pdf, prefix), "Open the PDF")}</p>` : "");
-    case "table": return title + `<table><thead><tr>${b.head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>` +
-      `<tbody>${b.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
-    default: return "";
-  }
-}
-
-function caseStudyHtml(cs, prefix) {
-  const facts = cs.facts?.length ? `<dl>${cs.facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>` : "";
-  const links = [cs.live && link(cs.live, cs.liveLabel || "Play it live"), cs.repo && link(cs.repo, "Source code on GitHub")].filter(Boolean);
-  const back = cs.section === "coursework" ? link(`${prefix}#coursework`, "All coursework") : link(`${prefix}#projects`, "All projects");
-  const phases = (cs.phases || []).map((ph) =>
-    `<h2>${esc(ph.name)}${ph.when ? ` <small>(${esc(ph.when)})</small>` : ""}</h2>${p(ph.lead)}${(ph.blocks || []).map((b) => block(b, prefix)).join("")}`).join("");
-  const notes = (title, items) => (items?.length ? `<h2>${esc(title)}</h2>${items.map((d) => `<h3>${esc(d.title)}</h3>${p(d.text)}`).join("")}` : "");
-  return `<section class="section" data-prerender><div class="wrap static-content">` +
-    `${p(cs.pitch)}${p(cs.intro)}${facts}${links.length ? `<p>${links.join(" · ")}</p>` : ""}` +
-    `${cs.challenge ? `<h2>The challenge</h2>${p(cs.challenge)}` : ""}${phases}` +
-    `${notes("Key decisions", cs.decisions)}${notes("What's next", cs.next)}` +
-    `<p>${back}</p></div></section>`;
-}
-
-function caseStudyJsonLd(cs, path, published, modified) {
-  const url = abs(path);
+function caseJsonLd(key, lang, published) {
+  const cs = CASE_STUDIES[key];
+  const url = abs(casePath(key, lang));
+  const home = abs(homePath(lang));
+  const coursework = cs.section === "coursework";
   return jsonLd([
     {
       "@type": "Article",
       "@id": `${url}#article`,
-      headline: `${cs.title}: ${cs.label.replace(/^Case study · /, "")} case study`,
-      description: plain(cs.intro),
+      headline: tr(cs.seo?.headline || cs.title, lang),
+      description: tr(cs.seo?.description || cs.intro, lang),
       url,
       mainEntityOfPage: url,
-      inLanguage: "en",
-      ...(cs.screenshot ? { image: abs(cs.screenshot.src) } : {}),
+      inLanguage: lang,
+      image: abs(cs.screenshot?.src || cs.seo?.ogImage || "og-image.png"),
       datePublished: published,
-      dateModified: modified,
+      dateModified: today,
       author: { "@id": PERSON_ID },
       publisher: { "@id": PERSON_ID },
-      // What the case study is about: cs.about if given, else an educational browser game (NPC Workshop)
+      // what the case study is about: cs.about if given, else an educational browser game (NPC Workshop)
       about: cs.about
-        ? { ...cs.about, description: plain(cs.pitch), ...(cs.repo ? { sameAs: [cs.repo] } : {}) }
+        ? { ...cs.about, description: tr(cs.pitch, lang), ...(cs.repo ? { sameAs: [cs.repo] } : {}) }
         : {
           "@type": "VideoGame",
-          name: cs.title,
-          description: plain(cs.pitch),
+          name: tr(cs.title, lang),
+          description: tr(cs.pitch, lang),
           ...(cs.live ? { url: cs.live } : {}),
           gamePlatform: "Web browser",
           genre: "Educational game",
@@ -212,46 +144,140 @@ function caseStudyJsonLd(cs, path, published, modified) {
     {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: PROFILE.name, item: SITE },
-        cs.section === "coursework"
-          ? { "@type": "ListItem", position: 2, name: "Coursework", item: `${SITE}#coursework` }
-          : { "@type": "ListItem", position: 2, name: "Projects", item: `${SITE}#projects` },
-        { "@type": "ListItem", position: 3, name: cs.title, item: url },
+        { "@type": "ListItem", position: 1, name: PROFILE.name, item: home },
+        { "@type": "ListItem", position: 2, name: tr(Render.UI.nav[coursework ? "coursework" : "work"], lang), item: `${home}#${coursework ? "coursework" : "work"}` },
+        { "@type": "ListItem", position: 3, name: tr(cs.short || cs.title, lang), item: url },
       ],
     },
-    { "@type": "Person", "@id": PERSON_ID, name: PROFILE.name, url: SITE, sameAs },
+    { "@type": "Person", "@id": PERSON_ID, name: PROFILE.name, url: BASE, sameAs },
   ]);
 }
 
-/* ---------- write ---------- */
-function update(file, blocks) {
+/* ---------- page frame ---------- */
+function page({ lang, path, other, root, title, description, ogType, ogTitle, ogDescription, ogImage, ogImageAlt, ogImageSize, jsonld, bodyAttrs, content }) {
+  const url = abs(path);
+  const alt = { [lang]: url, [lang === "en" ? "de" : "en"]: abs(other) };
+  const img = ogImage || { src: "og-image.png", width: 1200, height: 630 };
+  return `<!doctype html>
+<html lang="${lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Generated from data.js by tools/prerender.mjs; edit data.js (content) or render.js (markup), not this file. -->
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(description)}">
+  <meta name="author" content="${esc(PROFILE.name)}">
+  <!-- The one official address of this page, and its version in the other language -->
+  <link rel="canonical" href="${url}">
+  <link rel="alternate" hreflang="en" href="${alt.en}">
+  <link rel="alternate" hreflang="de" href="${alt.de}">
+  <link rel="alternate" hreflang="x-default" href="${alt.en}">
+  <!-- Link previews (LinkedIn, WhatsApp, ...) -->
+  <meta property="og:type" content="${ogType}">
+  <meta property="og:url" content="${url}">
+  <meta property="og:site_name" content="${esc(PROFILE.name)}">
+  <meta property="og:locale" content="${LOCALE[lang]}">
+  <meta property="og:locale:alternate" content="${LOCALE[lang === "en" ? "de" : "en"]}">
+  <meta property="og:title" content="${esc(ogTitle)}">
+  <meta property="og:description" content="${esc(ogDescription)}">
+  <meta property="og:image" content="${abs(img.src)}">
+  <meta property="og:image:width" content="${img.width}">
+  <meta property="og:image:height" content="${img.height}">
+  <meta property="og:image:alt" content="${esc(ogImageAlt)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="${root}favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="${root}favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="${root}apple-touch-icon.png">
+  <meta name="theme-color" content="#0b0b0e">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="${root}styles.css?v=${V}">
+  <!-- Structured data for search engines: who this is, the projects and papers, or the case study -->
+  ${jsonld}
+</head>
+<body${bodyAttrs}>
+<div id="app">
+${content}
+</div>
+<script src="${root}data.js?v=${V}" defer></script>
+<script src="${root}render.js?v=${V}" defer></script>
+<script src="${root}script.js?v=${V}" defer></script>
+</body>
+</html>
+`;
+}
+
+function write(file, html) {
   const path = join(ROOT, file);
-  let html = readFileSync(path, "utf8");
-  for (const [name, content] of Object.entries(blocks)) html = replaceBlock(html, name, content, file);
+  mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, html);
-  console.log(`updated ${file}`);
+  console.log(`wrote ${file}`);
 }
 
-update("index.html", {
-  jsonld: homeJsonLd(),
-  projects: homeProjects(),
-  coursework: homeCoursework(),
-  papers: homePapers(),
-  stack: homeStack(),
-  education: homeEducation(),
-  about: homeAbout(),
-});
-
-const today = new Date().toISOString().slice(0, 10);
-for (const pr of PROJECTS.filter((x) => x.caseStudy)) {
-  const key = Object.keys(CASE_STUDIES).find((k) => pr.caseStudy.endsWith(`/${k}.html`));
-  if (!key) continue;
-  const file = pr.caseStudy;
-  const html = readFileSync(join(ROOT, file), "utf8");
-  // Keep the first publish date once it is written; dateModified follows each run
-  const published = html.match(/"datePublished": "([\d-]+)"/)?.[1] || today;
-  update(file, {
-    jsonld: caseStudyJsonLd(CASE_STUDIES[key], file, published, today),
-    "case-study": caseStudyHtml(CASE_STUDIES[key], "../"),
-  });
+/* ---------- home pages ---------- */
+for (const lang of LANGS) {
+  const path = homePath(lang);
+  const root = lang === "en" ? "" : "../";
+  write(`${path}index.html`, page({
+    lang, path, other: homePath(lang === "en" ? "de" : "en"), root,
+    title: tr(SITE.title, lang),
+    description: tr(SITE.description, lang),
+    ogType: "website",
+    ogTitle: lang === "de" ? `${PROFILE.name} · Software-Engineering-Student` : `${PROFILE.name} · Software Engineering student`,
+    ogDescription: tr(SITE.ogDescription, lang),
+    ogImageAlt: lang === "de" ? `${PROFILE.name}, Software-Engineering-Student` : `${PROFILE.name}, Software Engineering student`,
+    jsonld: homeJsonLd(lang),
+    bodyAttrs: root ? ` data-root="${root}"` : "",
+    content: Render.home(lang, root),
+  }));
 }
+
+/* ---------- case studies ---------- */
+for (const key of caseKeys) {
+  const cs = CASE_STUDIES[key];
+  for (const lang of LANGS) {
+    const path = casePath(key, lang);
+    const root = lang === "en" ? "../" : "../../";
+    // keep the first publish date once it is written; dateModified follows each run
+    const existing = existsSync(join(ROOT, path)) ? read(path) : existsSync(join(ROOT, casePath(key, "en"))) ? read(casePath(key, "en")) : "";
+    const published = existing.match(/"datePublished": "([\d-]+)"/)?.[1] || today;
+    const og = cs.seo?.ogImage ? { src: cs.seo.ogImage, width: 1200, height: 630 } : null;
+    write(path, page({
+      lang, path, other: casePath(key, lang === "en" ? "de" : "en"), root,
+      title: Render.title(key, lang),
+      description: tr(cs.seo?.description || cs.pitch, lang),
+      ogType: "article",
+      ogTitle: tr(cs.seo?.ogTitle || cs.title, lang),
+      ogDescription: tr(cs.seo?.ogDescription || cs.pitch, lang),
+      ogImage: og,
+      ogImageAlt: og ? tr(cs.seo.ogImageAlt, lang) : (lang === "de" ? `${PROFILE.name}, Software-Engineering-Student` : `${PROFILE.name}, Software Engineering student`),
+      jsonld: caseJsonLd(key, lang, published),
+      bodyAttrs: ` class="case" data-case-study="${key}" data-root="${root}" data-home="../"`,
+      content: Render.caseStudy(key, lang, root, "../"),
+    }));
+  }
+}
+
+/* ---------- sitemap ---------- */
+const entry = (path, other, image) => {
+  const [en, de] = path.startsWith("de/") ? [other, path] : [path, other];
+  return `  <url>
+    <loc>${abs(path)}</loc>
+    <lastmod>${today}</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="${abs(en)}"/>
+    <xhtml:link rel="alternate" hreflang="de" href="${abs(de)}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${abs(en)}"/>${image ? `\n    <image:image><image:loc>${abs(image)}</image:loc></image:image>` : ""}
+  </url>`;
+};
+const urls = [];
+for (const lang of LANGS) urls.push(entry(homePath(lang), homePath(lang === "en" ? "de" : "en")));
+for (const key of caseKeys) for (const lang of LANGS) urls.push(entry(casePath(key, lang), casePath(key, lang === "en" ? "de" : "en"), CASE_STUDIES[key].screenshot?.src));
+const paperUrls = PAPERS.filter((pa) => pa.pdf).map((pa) => `  <url>\n    <loc>${abs(pa.pdf)}</loc>\n  </url>`);
+write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${[...urls, ...paperUrls].join("\n")}
+</urlset>
+`);

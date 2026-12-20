@@ -4,7 +4,7 @@
 
 My personal portfolio website, built from scratch with plain **HTML, CSS and JavaScript**. No frameworks, no build step, no dependencies to install.
 
-It shows my projects, scientific work, tech stack, education and contact links in a clean dark design with a light retro touch: a pixel-cube companion follows you through the page and changes its shape for each section.
+It shows my projects, coursework, experience, scientific work, skills and contact links in English and German, in a calm dark design with a light retro touch: a small pixel companion below the section list changes its shape for the section you're reading.
 
 ![HTML](https://img.shields.io/badge/HTML-E34F26?logo=html5&logoColor=white)
 ![CSS](https://img.shields.io/badge/CSS-1572B6?logo=css3&logoColor=white)
@@ -13,45 +13,38 @@ It shows my projects, scientific work, tech stack, education and contact links i
 
 ## Features
 
-- **Content in one file**: everything on the page comes from `data.js`. Adding a project or paper takes just a few lines, no HTML needed.
-- **Spotlight carousel**: the highlighted projects rotate with a picture each (screenshot, emulator screen or real code); swipe, arrows, dots or arrow keys switch by hand, and it pauses on hover, focus or off screen.
-- **Projects by topic**: every project as a card, filterable by topic (`category` in `PROJECTS`, order in `PROJECT_CATEGORIES`).
-- **Case studies**: long-form project pages under `projects/` (e.g. the NPC Workshop's Design Thinking process), with their content in `CASE_STUDIES` in `data.js`.
-- **Numbered sections**: Projects, Scientific work, Stack, Education, About and Contact (01 to 06).
-- **Voxel companion**: a figure made of small cubes that moves to the section you're reading and changes its shape for each one. There's also a hidden easter egg, so feel free to look around.
-- **Live GitHub activity**: stats and a contribution graph loaded from the GitHub API.
-- **Keyboard navigation**: press `1` to `6` to jump straight to a section.
-- **Built-in PDF viewer**: papers open in a dialog on desktop and in the browser's own viewer on mobile.
-- **Copy-to-clipboard email**: the email address in the Contact section is copied with a click.
-- **Responsive and accessible**: works on phones, supports keyboard use and respects `prefers-reduced-motion`.
-- **Link previews**: Open Graph tags and a preview image for nice previews on LinkedIn, WhatsApp and others.
-- **Search-friendly**: every project, paper and case study is also written into the HTML as plain text, with structured data (schema.org `ProfilePage`, `Person`, `Article`, breadcrumbs), so search engines and AI crawlers that don't run JavaScript see the full content. Plus canonical URLs, a sitemap, per-page link preview images and a `noindex` 404 page.
+- **Content in one file**: every text on the site comes from `data.js`, in English and German. Adding a project takes a few lines, no HTML needed.
+- **Two languages**: a DE/EN switch changes the page in place and remembers the choice. Without a choice, `/` follows the browser's language. Search engines get a finished page per language: `/` and `/projects/…` in English, `/de/` and `/de/projects/…` in German, linked with `hreflang`.
+- **Written for recruiters, not only developers**: every project starts with one plain sentence and a measured result; the technical details sit behind a fold-out.
+- **Profile column**: name, role, status and the section list stay in view on wide screens; on phones they fold into a menu.
+- **Case studies**: long-form pages under `projects/` (RedM server and anticheat, NPC Workshop, CampusRide) with chapters, a chapter bar that follows the reader and blocks such as flows, code excerpts, dilemmas, documents and tables.
+- **Live GitHub card**: public repos, contributions, last push and languages from the GitHub API, cached in the browser for six hours.
+- **Copy-to-clipboard email**: the address in the Contact section is copied with a click.
+- **Responsive and accessible**: from 320 px phones to wide screens, keyboard friendly, a skip link, alt texts in both languages, and `prefers-reduced-motion` respected.
+- **Search-friendly**: every page is written out as finished HTML, with structured data (schema.org `ProfilePage`, `Person`, `Article`, breadcrumbs), canonical URLs, `hreflang`, a sitemap with language alternates, link-preview tags per page and a `noindex` 404 page.
 
 ## Project structure
 
 ```
 MyWebsite/
-├── index.html   # Page skeleton (sections, nav, PDF dialog)
-├── data.js      # All content: profile, projects, papers, about, stack, education, contact
-├── script.js    # Renders data.js into the page, plus all interactions and animations
+├── data.js      # All content, in English and German: profile, projects, case studies, experience, skills, ...
+├── render.js    # Turns data.js into HTML (used in the browser and by the prerender script)
+├── script.js    # Language switch, section menu, pixel companion, GitHub card, chapter bar
 ├── styles.css   # All styling
-├── imprint.html # Legal notice (Impressum)
-├── privacy.html # Privacy policy (Datenschutzerklärung)
-├── favicon.svg, favicon.ico, apple-touch-icon.png   # Pixel </> icon for browser tabs and home screens
+├── index.html   # English home page   ┐
+├── de/          # German pages        ├ generated by tools/prerender.mjs: don't edit by hand
+├── projects/    # English case studies┘
+├── tools/prerender.mjs   # Builds the pages above and sitemap.xml from data.js and render.js
+├── imprint.html, privacy.html   # Legal notice and privacy policy (English)
+├── 404.html     # Page for missing URLs (GitHub Pages serves it automatically)
+├── favicon.svg, favicon.ico, apple-touch-icon.png   # Pixel </> icon
 ├── og-image.png # Link preview image (1200 × 630)
 ├── sitemap.xml, robots.txt   # For search engines
-├── 404.html     # Page for missing URLs (GitHub Pages serves it automatically)
-├── tools/prerender.mjs   # Writes data.js into the HTML as plain text + structured data
-├── projects/    # Case-study pages (frame only; content from CASE_STUDIES in data.js)
 ├── assets/      # Project pictures and case-study images and PDFs
-└── papers/      # PDFs of scientific works, linked from data.js
+└── papers/      # PDFs of scientific works
 ```
 
 ## Running it locally
-
-Since it's a static site, you can simply open `index.html` in your browser.
-
-For the PDF viewer to work reliably, serving the folder over a local web server is recommended:
 
 ```bash
 git clone https://github.com/PharellJay/MyWebsite.git
@@ -59,43 +52,46 @@ cd MyWebsite
 python3 -m http.server 8000
 ```
 
-Then open <http://localhost:8000>.
+Then open <http://localhost:8000> (German: <http://localhost:8000/de/>).
 
 ## Editing the content
 
-All text lives in `data.js`, and every block there is documented with comments explaining each field:
+All text lives in `data.js`; every block there is documented with comments explaining each field. A text is either `{ en: "...", de: "..." }` or a plain string that is the same in both languages.
 
-| Block        | What it controls                                                     |
-| ------------ | -------------------------------------------------------------------- |
-| `PROFILE`    | Name, tagline, intro, status badge, photo, social links, CV, Ko-fi   |
-| `PROJECTS`   | One `featured` project, `highlight` projects as large rows, the rest as a compact list |
-| `PAPERS`     | Scientific works with abstract and an optional PDF                   |
-| `ABOUT`      | The "About me" text and cards                                        |
-| `TECH_STACK` | Technology groups shown with logos in the Stack section              |
-| `EDUCATION`  | Timeline entries, newest first                                       |
-| `CONTACT`    | Text shown in the Contact section                                    |
+| Block            | What it controls                                                          |
+| ---------------- | ------------------------------------------------------------------------- |
+| `SITE`           | Page title and descriptions for search engines and link previews          |
+| `PROFILE`        | Name, status line, role, intro, links, CV (`cv: ""` hides the CV buttons) |
+| `ABOUT`          | The "About" section                                                       |
+| `PROJECTS`       | `kind`: `flagship` (large card), `feature`, `coursework`, `more` (fold-out list, grouped by `PROJECT_GROUPS`) |
+| `EDUCATION`      | Experience & education, newest first                                     |
+| `PAPERS`         | Scientific works with abstract and an optional PDF                        |
+| `SKILLS`         | Abilities with the projects that show them, then all technologies         |
+| `CONTACT`        | Text in the Contact section                                               |
+| `CASE_STUDIES`   | The case-study pages, keyed by file name under `projects/`                |
 
-Example of a new project:
+Example of a project in the fold-out list:
 
 ```js
 {
+  kind: "more", group: "tools",
   title: "My New Project",
-  description: "One or two sentences about what it does.",
+  stack: "Python · Docker",
+  short: { en: "One line about what it does.", de: "Eine Zeile dazu, was es macht." },
   tech: ["Python", "Docker"],
   repo: "https://github.com/PharellJay/MyNewProject",
-  demo: "",
 },
 ```
 
-To add a paper, put the PDF into `papers/` (simple file name, no spaces or umlauts) and reference it via `pdf: "papers/your-file.pdf"`.
-
-After editing `data.js`, run the prerender script so the plain HTML copy and the structured data stay in sync (needs only Node.js, nothing to install):
+After editing `data.js` or `render.js`, rebuild the pages (needs only Node.js, nothing to install):
 
 ```bash
 node tools/prerender.mjs
 ```
 
-> **Tip:** after editing a file, bump the `?v=` numbers in `index.html` so browsers load the new version instead of a cached one.
+> **Tip:** after changing `styles.css`, `script.js`, `render.js` or `data.js`, raise `V` at the top of `tools/prerender.mjs` (and the `?v=` in `imprint.html`, `privacy.html` and `404.html`) so browsers load the new version instead of a cached one.
+
+A new case study: add it to `CASE_STUDIES` with the file name as key, point a project's `caseStudy` to `projects/KEY.html`, and run the prerender script; it writes the English and the German page.
 
 ## Deployment
 
@@ -104,8 +100,7 @@ The site is fully static, so it can be hosted anywhere that serves files, for ex
 ## Credits
 
 - Fonts: [Geist and Geist Mono](https://vercel.com/font) via Google Fonts
-- Technology logos: [Devicon](https://devicon.dev/)
-- Icons: [Lucide](https://lucide.dev/)
+- Icons: [Lucide](https://lucide.dev/) (mail and document icons)
 
 ## License
 
