@@ -263,4 +263,12 @@
   /* ---------- start ---------- */
   const want = startLang();
   if (want !== pageLang) render(want); else init();
+
+  // links from the previous version of the site (e.g. pharelljay.me/#projects) land on the matching section
+  const OLD_ANCHORS = { projects: "work", "projects-all": "work", "projects-spotlight": "work", research: "paper", stack: "skills", education: "path", top: "about" };
+  const moved = !caseKey && OLD_ANCHORS[location.hash.slice(1)];
+  if (moved) {
+    history.replaceState(null, "", "#" + moved);
+    document.getElementById(moved)?.scrollIntoView({ behavior: "instant" });
+  }
 })();

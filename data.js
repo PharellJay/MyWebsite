@@ -16,9 +16,12 @@ const SITE = {
   url: "https://pharelljay.me/",
   title: { en: "Pharell Jay Jeyakumar · Software Engineering Student", de: "Pharell Jay Jeyakumar · Software-Engineering-Student" },
   description: {
-    en: "Pharell Jay Jeyakumar, Software Engineering student at Hochschule Heilbronn. Projects in game security, machine learning and emulation, coursework, and a team of up to 17 on his own game servers.",
-    de: "Pharell Jay Jeyakumar, Software-Engineering-Student an der Hochschule Heilbronn. Projekte in Spielesicherheit, maschinellem Lernen und Emulation, Studienprojekte und ein Team von bis zu 17 Leuten auf eigenen Spieleservern.",
+    en: "Software Engineering student at Hochschule Heilbronn: projects in game security, AI and emulation, coursework, and leading a team of up to 17.",
+    de: "Software-Engineering-Student an der Hochschule Heilbronn: Projekte in Spielesicherheit, KI und Emulation, Studienprojekte und ein Team von bis zu 17.",
   },
+  // link-preview image (1200 × 630) and its description
+  ogImage: { en: "og-image.png", de: "og-image-de.png" },
+  ogImageAlt: { en: "Pharell Jay Jeyakumar, Software Engineering student at Hochschule Heilbronn", de: "Pharell Jay Jeyakumar, Software-Engineering-Student an der Hochschule Heilbronn" },
   ogDescription: {
     en: "Software Engineering student at Hochschule Heilbronn, open to internships & working student roles. Projects, coursework and experience.",
     de: "Software-Engineering-Student an der Hochschule Heilbronn, offen für Praktika & Werkstudentenstellen. Projekte, Studium und Werdegang.",
@@ -495,7 +498,7 @@ const CONTACT = {
  *   stats        [{ value, label }];  challenge  the question the project started from
  *   phases       chapters: id, name, when (optional), status ("next" = not done yet), lead, blocks
  *   decisions, next   [{ title, text }], shown as the last chapters
- *   seo          { title, description, ogTitle, ogDescription, ogImage, ogImageAlt } for the page head (title: browser tab)
+ *   seo          { title, description, ogTitle, ogDescription, ogImage, ogImage, ogImageAlt } for the page head (title: browser tab)
  * Block types (each may have a "title"):
  *   text      { paragraphs, leadIn }            leadIn = a bold line after the paragraphs
  *   stats     { items: [{ value, label }] }      cards  { items: [{ tag, title, text, badge }], layout: "five" | "two" }
@@ -541,15 +544,20 @@ const CASE_STUDIES = {
       de: "Wie hält man einen großen Server fair, wenn sich Cheats genauso schnell weiterentwickeln wie der Schutz dagegen?",
     },
     seo: {
-      title: { en: "RedM: server operator & anticheat developer · Case study", de: "RedM: Server-Betreiber & Anticheat-Entwickler · Case Study" },
+      title: { en: "RedM: server & anticheat · Case study", de: "RedM: Server & Anticheat · Case Study" },
       description: {
-        en: "Case study: two years running my own RedM servers, one of them the world's biggest PvP server for RedM, leading a team of up to 17 and building an anticheat that protected 16,000+ players.",
-        de: "Case Study: zwei Jahre eigene RedM-Server, darunter der größte PvP-Server für RedM weltweit, ein Team von bis zu 17 Leuten und ein Anticheat, der über 16.000 Spieler geschützt hat.",
+        en: "Two years running my own RedM servers, incl. the world's biggest RedM PvP server: a team of up to 17 and an anticheat protecting 16,000+ players.",
+        de: "Zwei Jahre eigene RedM-Server, darunter der größte RedM-PvP-Server weltweit: ein Team von bis zu 17 und ein Anticheat für über 16.000 Spieler.",
       },
       ogTitle: { en: "My time as a server operator and anticheat developer", de: "Meine Zeit als Server-Betreiber und Anticheat-Entwickler" },
       ogDescription: {
         en: "Two RedM servers, one of them the world's biggest PvP server for RedM, a team of up to 17 and an anticheat built from scratch.",
         de: "Zwei RedM-Server, darunter der größte PvP-Server für RedM weltweit, ein Team von bis zu 17 Leuten und ein selbst gebauter Anticheat.",
+      },
+      ogImage: { en: "assets/redm/og-image.png", de: "assets/redm/og-image-de.png" },
+      ogImageAlt: {
+        en: "Case study RedM: my time as a server operator and anticheat developer. 16,000+ players protected, 25+ detection modules, #1 PvP server for RedM worldwide",
+        de: "Case Study RedM: meine Zeit als Server-Betreiber und Anticheat-Entwickler. 16.000+ geschützte Spieler, 25+ Erkennungsmodule, #1 PvP-Server für RedM weltweit",
       },
     },
     phases: [
@@ -717,8 +725,8 @@ const CASE_STUDIES = {
     challenge: { en: "How might we make computer science more exciting for students?", de: "Wie könnten wir Informatik für Schüler spannender machen?" },
     seo: {
       description: {
-        en: "Case study: NPC Workshop, a browser game that teaches students logic gates, built in a team of three through a full Design Thinking process from interviews to a playable prototype.",
-        de: "Case Study: NPC Workshop, ein Browserspiel, das Schülern Logikgatter beibringt, im Dreierteam entstanden in einem vollständigen Design-Thinking-Prozess von Interviews bis zum spielbaren Prototyp.",
+        en: "Case study: a browser game that teaches students logic gates, built by a team of three with Design Thinking, from interviews to a playable prototype.",
+        de: "Case Study: ein Browserspiel, das Schülern Logikgatter beibringt, im Dreierteam per Design Thinking entwickelt, von Interviews bis zum Prototyp.",
       },
       ogTitle: { en: "NPC Workshop · Case study", de: "NPC Workshop · Case Study" },
       headline: { en: "NPC Workshop: Design Thinking case study", de: "NPC Workshop: Case Study zu Design Thinking" },
@@ -727,7 +735,7 @@ const CASE_STUDIES = {
         de: "Ein Browserspiel, das Schülern Logikgatter beibringt, von sechs Schülerinterviews bis zum spielbaren Prototyp: der Design-Thinking-Prozess dahinter.",
       },
       ogImage: "assets/npc-workshop/og-image.jpg",
-      ogImageAlt: "The NPC Workshop main menu: an AND gate lighting a lamp and the mentor robot Bit",
+      ogImageAlt: { en: "The NPC Workshop main menu: an AND gate lighting a lamp and the mentor robot Bit", de: "Das Hauptmenü des NPC Workshop: ein UND-Gatter, das eine Lampe leuchten lässt, und der Mentor-Roboter Bit" },
     },
     phases: [
       {
@@ -943,8 +951,8 @@ const CASE_STUDIES = {
     },
     seo: {
       description: {
-        en: "Case study: CampusRide, a carpooling app for students and staff, taken by a team of three from an idea card to a scope statement, a product backlog of 66 user stories, 10 scenarios and clickable mock-ups.",
-        de: "Case Study: CampusRide, eine Mitfahr-App für Studierende und Beschäftigte, im Dreierteam von einer Ideenkarte zu Scope Statement, einem Product Backlog mit 66 User Stories, 10 Szenarien und klickbaren Mock-ups gebracht.",
+        en: "Case study: a carpooling app for students and staff, taken by a team of three from an idea card to 66 user stories, 10 scenarios and clickable mock-ups.",
+        de: "Case Study: eine Mitfahr-App für Studierende und Beschäftigte, im Dreierteam von der Ideenkarte zu 66 User Stories, 10 Szenarien und klickbaren Mock-ups.",
       },
       ogTitle: { en: "CampusRide · Case study", de: "CampusRide · Case Study" },
       headline: { en: "CampusRide: Software Engineering case study", de: "CampusRide: Case Study aus dem Software Engineering" },
@@ -953,7 +961,7 @@ const CASE_STUDIES = {
         de: "Von der Ideenkarte zu klickbaren Mock-ups: die Anforderungsphase einer Mitfahr-App für Studierende, mit Scope Statement, Product Backlog und 10 Nutzungsszenarien.",
       },
       ogImage: "assets/campusride/og-image.jpg",
-      ogImageAlt: "The CampusRide prototype: scenario list, a phone with the ride search, and the scenario description",
+      ogImageAlt: { en: "The CampusRide prototype: scenario list, a phone with the ride search, and the scenario description", de: "Der CampusRide-Prototyp: Szenarienliste, ein Handy mit der Fahrtsuche und die Szenariobeschreibung" },
     },
     phases: [
       {

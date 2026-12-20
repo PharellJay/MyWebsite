@@ -24,7 +24,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (f) => readFileSync(join(ROOT, f), "utf8");
 
 // Version for the browser cache: raise it when styles.css, script.js, render.js or data.js change
-const V = 60;
+const V = 61;
 
 // data.js and render.js declare their blocks with const/var: run both in one context and read them back
 const NAMES = ["SITE", "PROFILE", "ABOUT", "PROJECT_GROUPS", "PROJECTS", "EDUCATION", "PAPERS", "SKILLS", "CONTACT", "CASE_STUDIES", "Render"];
@@ -123,7 +123,7 @@ function caseJsonLd(key, lang, published) {
       url,
       mainEntityOfPage: url,
       inLanguage: lang,
-      image: abs(cs.screenshot?.src || cs.seo?.ogImage || "og-image.png"),
+      image: abs(cs.screenshot?.src || tr(cs.seo?.ogImage, lang) || tr(SITE.ogImage, lang)),
       datePublished: published,
       dateModified: today,
       author: { "@id": PERSON_ID },
@@ -157,7 +157,7 @@ function caseJsonLd(key, lang, published) {
 function page({ lang, path, other, root, title, description, ogType, ogTitle, ogDescription, ogImage, ogImageAlt, ogImageSize, jsonld, bodyAttrs, content }) {
   const url = abs(path);
   const alt = { [lang]: url, [lang === "en" ? "de" : "en"]: abs(other) };
-  const img = ogImage || { src: "og-image.png", width: 1200, height: 630 };
+  const img = ogImage || { src: tr(SITE.ogImage, lang), width: 1200, height: 630 };
   return `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -226,7 +226,7 @@ for (const lang of LANGS) {
     ogType: "website",
     ogTitle: lang === "de" ? `${PROFILE.name} · Software-Engineering-Student` : `${PROFILE.name} · Software Engineering student`,
     ogDescription: tr(SITE.ogDescription, lang),
-    ogImageAlt: lang === "de" ? `${PROFILE.name}, Software-Engineering-Student` : `${PROFILE.name}, Software Engineering student`,
+    ogImageAlt: tr(SITE.ogImageAlt, lang),
     jsonld: homeJsonLd(lang),
     bodyAttrs: root ? ` data-root="${root}"` : "",
     content: Render.home(lang, root),
@@ -242,7 +242,7 @@ for (const key of caseKeys) {
     // keep the first publish date once it is written; dateModified follows each run
     const existing = existsSync(join(ROOT, path)) ? read(path) : existsSync(join(ROOT, casePath(key, "en"))) ? read(casePath(key, "en")) : "";
     const published = existing.match(/"datePublished": "([\d-]+)"/)?.[1] || today;
-    const og = cs.seo?.ogImage ? { src: cs.seo.ogImage, width: 1200, height: 630 } : null;
+    const og = cs.seo?.ogImage ? { src: tr(cs.seo.ogImage, lang), width: 1200, height: 630 } : null;
     write(path, page({
       lang, path, other: casePath(key, lang === "en" ? "de" : "en"), root,
       title: Render.title(key, lang),
@@ -251,7 +251,7 @@ for (const key of caseKeys) {
       ogTitle: tr(cs.seo?.ogTitle || cs.title, lang),
       ogDescription: tr(cs.seo?.ogDescription || cs.pitch, lang),
       ogImage: og,
-      ogImageAlt: og ? tr(cs.seo.ogImageAlt, lang) : (lang === "de" ? `${PROFILE.name}, Software-Engineering-Student` : `${PROFILE.name}, Software Engineering student`),
+      ogImageAlt: tr(og ? cs.seo.ogImageAlt : SITE.ogImageAlt, lang),
       jsonld: caseJsonLd(key, lang, published),
       bodyAttrs: ` class="case" data-case-study="${key}" data-root="${root}" data-home="../"`,
       content: Render.caseStudy(key, lang, root, "../"),

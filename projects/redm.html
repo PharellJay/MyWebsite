@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Generated from data.js by tools/prerender.mjs; edit data.js (content) or render.js (markup), not this file. -->
-  <title>RedM: server operator &amp; anticheat developer · Case study · Pharell Jay Jeyakumar</title>
-  <meta name="description" content="Case study: two years running my own RedM servers, one of them the world's biggest PvP server for RedM, leading a team of up to 17 and building an anticheat that protected 16,000+ players.">
+  <title>RedM: server &amp; anticheat · Case study · Pharell Jay Jeyakumar</title>
+  <meta name="description" content="Two years running my own RedM servers, incl. the world's biggest RedM PvP server: a team of up to 17 and an anticheat protecting 16,000+ players.">
   <meta name="author" content="Pharell Jay Jeyakumar">
   <!-- The one official address of this page, and its version in the other language -->
   <link rel="canonical" href="https://pharelljay.me/projects/redm.html">
@@ -20,10 +20,10 @@
   <meta property="og:locale:alternate" content="de_DE">
   <meta property="og:title" content="My time as a server operator and anticheat developer">
   <meta property="og:description" content="Two RedM servers, one of them the world's biggest PvP server for RedM, a team of up to 17 and an anticheat built from scratch.">
-  <meta property="og:image" content="https://pharelljay.me/og-image.png">
+  <meta property="og:image" content="https://pharelljay.me/assets/redm/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Pharell Jay Jeyakumar, Software Engineering student">
+  <meta property="og:image:alt" content="Case study RedM: my time as a server operator and anticheat developer. 16,000+ players protected, 25+ detection modules, #1 PvP server for RedM worldwide">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../favicon.ico" sizes="48x48">
@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=60">
+  <link rel="stylesheet" href="../styles.css?v=61">
   <!-- Structured data for search engines: who this is, the projects and papers, or the case study -->
   <script type="application/ld+json">
 {
@@ -42,11 +42,11 @@
       "@type": "Article",
       "@id": "https://pharelljay.me/projects/redm.html#article",
       "headline": "My time as a server operator and anticheat developer",
-      "description": "Case study: two years running my own RedM servers, one of them the world's biggest PvP server for RedM, leading a team of up to 17 and building an anticheat that protected 16,000+ players.",
+      "description": "Two years running my own RedM servers, incl. the world's biggest RedM PvP server: a team of up to 17 and an anticheat protecting 16,000+ players.",
       "url": "https://pharelljay.me/projects/redm.html",
       "mainEntityOfPage": "https://pharelljay.me/projects/redm.html",
       "inLanguage": "en",
-      "image": "https://pharelljay.me/og-image.png",
+      "image": "https://pharelljay.me/assets/redm/og-image.png",
       "datePublished": "2026-12-20",
       "dateModified": "2026-12-20",
       "author": {
@@ -119,8 +119,8 @@
 <span class="n">78</span>    AntiKillaura     = <span class="t">true</span>,
 <span class="n">79</span>    EntityBlacklist  = <span class="t">true</span>,</pre></figure></div><div class="block"><h3>Key building blocks</h3><ol class="numbered"><li>25+ detection modules, from godmode and invisibility to triggerbots and injected resources</li><li>Lasting bans across license, Steam, Discord, IP and hardware: a new account on the same machine is recognised</li><li>Own clientloader: client code is sent at runtime and executed in memory only</li><li>Discord integration with per-module logs, role check and a priority queue</li></ol></div></div></div></section><section class="phase" id="pressure"><div class="wrap"><div class="ph-head"><span class="ph-num">05</span><div><h2>Under pressure</h2><p class="ph-lead">When things are on fire, speed and precision count at the same time.</p></div></div><div class="body"><div class="block"><div class="text"><p>Many cheaters deliberately went after streamers: disrupting a live stream shows the project in the worst light to thousands of viewers. That called for fast, precise action, even when the anticheat didn't yet recognise a new cheat. And with influential cheaters, the question was often whether an instant ban would only bring more cheaters to the server.</p></div></div><div class="block"><h3>The case of the mole</h3><ol class="numbered"><li>Right at the start, while the anticheat was still young: a talented cheater put a lot of work into our server. He kept creating new identities, spoofed his hardware IDs and hid among the other players. Every time, we had to find and ban him by hand.</li><li>A friend of his also played on our server and felt he was going too far. He warned me every time before the cheater joined and, when he knew it, gave me the new account name.</li><li>I had the new identity and could have banned him right away. But what does a ban that comes too fast give away?</li></ol></div><div class="block"><div class="dilemma"><div class="side"><h4>Ban right away</h4><ul><li class="pro">Players get peace straight away</li><li class="con">The cheater suspects a mole and learns from it</li><li class="con">The most valuable source may be gone</li></ul></div><span class="vs">vs.</span><div class="side chosen"><span class="badge">my decision</span><h4>Hold off on the ban</h4><ul><li class="pro">The mole stays protected and keeps trusting me</li><li class="pro">The cheater doesn't know that we know</li><li class="con">Players get frustrated and may look for other servers</li></ul></div></div></div><div class="block"><div class="text"><p>I decided against the instant ban. The cheater would have made a new account right away anyway, only then without any warning for us. And had he distanced himself from his group, no more tips would have come in the future either. A quick ban would only have helped briefly; protecting the source helped every player for longer.</p><p>The price was frustrated players, and I accepted it deliberately. It wasn't an easy call.</p></div></div><div class="block"><blockquote class="quote"><p class="label">Looking back</p><p>Always making the right call in situations like these wasn't easy, but it was a very valuable lesson.</p></blockquote></div></div></div></section><section class="phase" id="learned"><div class="wrap"><div class="ph-head"><span class="ph-num">06</span><div><h2>What I took away</h2><p class="ph-lead">Four things I bring to every team today.</p></div></div><div class="body"><div class="block"><div class="cards two"><div class="card"><h4>Leadership</h4><p>Keeping a team of up to 17 people in five roles together, without any rota.</p></div><div class="card"><h4>Care</h4><p>A mistake hits thousands of players at once, a false ban a real person. So test first, then roll out.</p></div><div class="card"><h4>Speed with precision</h4><p>Acting fast without getting sloppy.</p></div><div class="card"><h4>Weighing it up</h4><p>Making calls where every option has a cost.</p></div></div></div></div></div></section><div class="wrap"><div class="end"><p>Questions about this time? Happy to tell you more.</p><div class="links"><a class="btn accent" href="../#contact">Get in touch</a><a class="btn" href="../#work">All projects</a></div></div><footer class="foot"><span>© 2026 Pharell Jay Jeyakumar</span><nav aria-label="Legal"><a href="../imprint.html">Imprint</a><a href="../privacy.html">Privacy</a><a href="https://ko-fi.com/pharelljay10" target="_blank" rel="noopener">Ko-fi</a></nav></footer></div></main>
 </div>
-<script src="../data.js?v=60" defer></script>
-<script src="../render.js?v=60" defer></script>
-<script src="../script.js?v=60" defer></script>
+<script src="../data.js?v=61" defer></script>
+<script src="../render.js?v=61" defer></script>
+<script src="../script.js?v=61" defer></script>
 </body>
 </html>

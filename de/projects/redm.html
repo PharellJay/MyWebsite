@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Generated from data.js by tools/prerender.mjs; edit data.js (content) or render.js (markup), not this file. -->
-  <title>RedM: Server-Betreiber &amp; Anticheat-Entwickler · Case Study · Pharell Jay Jeyakumar</title>
-  <meta name="description" content="Case Study: zwei Jahre eigene RedM-Server, darunter der größte PvP-Server für RedM weltweit, ein Team von bis zu 17 Leuten und ein Anticheat, der über 16.000 Spieler geschützt hat.">
+  <title>RedM: Server &amp; Anticheat · Case Study · Pharell Jay Jeyakumar</title>
+  <meta name="description" content="Zwei Jahre eigene RedM-Server, darunter der größte RedM-PvP-Server weltweit: ein Team von bis zu 17 und ein Anticheat für über 16.000 Spieler.">
   <meta name="author" content="Pharell Jay Jeyakumar">
   <!-- The one official address of this page, and its version in the other language -->
   <link rel="canonical" href="https://pharelljay.me/de/projects/redm.html">
@@ -20,10 +20,10 @@
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:title" content="Meine Zeit als Server-Betreiber und Anticheat-Entwickler">
   <meta property="og:description" content="Zwei RedM-Server, darunter der größte PvP-Server für RedM weltweit, ein Team von bis zu 17 Leuten und ein selbst gebauter Anticheat.">
-  <meta property="og:image" content="https://pharelljay.me/og-image.png">
+  <meta property="og:image" content="https://pharelljay.me/assets/redm/og-image-de.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Pharell Jay Jeyakumar, Software-Engineering-Student">
+  <meta property="og:image:alt" content="Case Study RedM: meine Zeit als Server-Betreiber und Anticheat-Entwickler. 16.000+ geschützte Spieler, 25+ Erkennungsmodule, #1 PvP-Server für RedM weltweit">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
   <link rel="icon" href="../../favicon.ico" sizes="48x48">
@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../styles.css?v=60">
+  <link rel="stylesheet" href="../../styles.css?v=61">
   <!-- Structured data for search engines: who this is, the projects and papers, or the case study -->
   <script type="application/ld+json">
 {
@@ -42,11 +42,11 @@
       "@type": "Article",
       "@id": "https://pharelljay.me/de/projects/redm.html#article",
       "headline": "Meine Zeit als Server-Betreiber und Anticheat-Entwickler",
-      "description": "Case Study: zwei Jahre eigene RedM-Server, darunter der größte PvP-Server für RedM weltweit, ein Team von bis zu 17 Leuten und ein Anticheat, der über 16.000 Spieler geschützt hat.",
+      "description": "Zwei Jahre eigene RedM-Server, darunter der größte RedM-PvP-Server weltweit: ein Team von bis zu 17 und ein Anticheat für über 16.000 Spieler.",
       "url": "https://pharelljay.me/de/projects/redm.html",
       "mainEntityOfPage": "https://pharelljay.me/de/projects/redm.html",
       "inLanguage": "de",
-      "image": "https://pharelljay.me/og-image.png",
+      "image": "https://pharelljay.me/assets/redm/og-image-de.png",
       "datePublished": "2026-12-20",
       "dateModified": "2026-12-20",
       "author": {
@@ -119,8 +119,8 @@
 <span class="n">78</span>    AntiKillaura     = <span class="t">true</span>,
 <span class="n">79</span>    EntityBlacklist  = <span class="t">true</span>,</pre></figure></div><div class="block"><h3>Die wichtigsten Bausteine</h3><ol class="numbered"><li>25+ Erkennungsmodule, von Godmode und Unsichtbarkeit bis Triggerbot und injizierten Ressourcen</li><li>Dauerhafte Banns über Lizenz, Steam, Discord, IP und Hardware: ein neuer Account auf demselben Rechner wird erkannt</li><li>Eigener Clientloader: Client-Code wird zur Laufzeit übertragen und nur im Speicher ausgeführt</li><li>Discord-Anbindung mit Logs pro Modul, Rollenprüfung und Prioritäts-Warteschlange</li></ol></div></div></div></section><section class="phase" id="pressure"><div class="wrap"><div class="ph-head"><span class="ph-num">05</span><div><h2>Unter Druck</h2><p class="ph-lead">Wenn es brennt, zählen Tempo und Präzision gleichzeitig.</p></div></div><div class="body"><div class="block"><div class="text"><p>Viele Cheater hatten es gezielt auf Streamer abgesehen: Wer live gestört wird, zeigt das Projekt vor tausenden Zuschauern im schlechtesten Licht. Dann musste schnell und präzise gehandelt werden, auch wenn das Anticheat einen neuen Cheat noch nicht erkannte. Und bei einflussreichen Cheatern stellte sich oft die Frage, ob ein sofortiger Bann nur noch mehr Cheater auf den Server holt.</p></div></div><div class="block"><h3>Der Fall mit dem Maulwurf</h3><ol class="numbered"><li>Ganz am Anfang, das Anticheat war noch jung: Ein talentierter Cheater steckte viel Arbeit in unseren Server. Er erfand ständig neue Identitäten, fälschte seine Hardware-IDs und tauchte zwischen den anderen Spielern unter. Wir mussten ihn jedes Mal von Hand finden und bannen.</li><li>Ein Freund von ihm spielte ebenfalls bei uns und fand, dass er zu weit ging. Er warnte mich jedes Mal, bevor der Cheater auf den Server kam, und nannte mir, wenn er sie kannte, den neuen Accountnamen.</li><li>Ich hatte die neue Identität und hätte sofort bannen können. Aber was verrät ein Bann, der zu schnell kommt?</li></ol></div><div class="block"><div class="dilemma"><div class="side"><h4>Sofort bannen</h4><ul><li class="pro">Die Spieler haben sofort Ruhe</li><li class="con">Der Cheater ahnt, dass es einen Maulwurf gibt, und lernt daraus</li><li class="con">Die wertvollste Quelle ist womöglich weg</li></ul></div><span class="vs">vs.</span><div class="side chosen"><span class="badge">meine Entscheidung</span><h4>Nicht sofort bannen</h4><ul><li class="pro">Der Maulwurf bleibt geschützt und vertraut mir weiter</li><li class="pro">Der Cheater weiß nicht, dass wir Bescheid wissen</li><li class="con">Spieler sind genervt und suchen sich womöglich andere Server</li></ul></div></div></div><div class="block"><div class="text"><p>Ich habe mich gegen den sofortigen Bann entschieden. Der Cheater hätte ohnehin sofort einen neuen Account angelegt, dann aber ohne Vorwarnung für uns. Und hätte er sich von seiner Gruppe distanziert, wären auch künftig keine Hinweise mehr gekommen. Ein schneller Bann hätte also nur kurz geholfen. Die Quelle zu schützen half allen Spielern länger.</p><p>Der Preis dafür waren genervte Spieler, und den habe ich bewusst in Kauf genommen. Leicht gefallen ist mir das nicht.</p></div></div><div class="block"><blockquote class="quote"><p class="label">Rückblick</p><p>In solchen Situationen stets die richtige Entscheidung zu treffen, war nicht einfach, aber eine sehr wertvolle Lektion.</p></blockquote></div></div></div></section><section class="phase" id="learned"><div class="wrap"><div class="ph-head"><span class="ph-num">06</span><div><h2>Was ich mitnehme</h2><p class="ph-lead">Vier Dinge, die ich heute in jedes Team mitbringe.</p></div></div><div class="body"><div class="block"><div class="cards two"><div class="card"><h4>Führung</h4><p>Ein Team von bis zu 17 Leuten in fünf Rollen zusammenhalten, ganz ohne Dienstplan.</p></div><div class="card"><h4>Sorgfalt</h4><p>Ein Fehler trifft sofort tausende Spieler, ein falscher Bann eine echte Person. Also erst testen, dann ausrollen.</p></div><div class="card"><h4>Tempo mit Präzision</h4><p>Schnell handeln, ohne dabei ungenau zu werden.</p></div><div class="card"><h4>Abwägen</h4><p>Entscheidungen treffen, bei denen jede Option einen Preis hat.</p></div></div></div></div></div></section><div class="wrap"><div class="end"><p>Fragen zu dieser Zeit? Ich erzähle gern mehr.</p><div class="links"><a class="btn accent" href="../#contact">Kontakt</a><a class="btn" href="../#work">Alle Projekte</a></div></div><footer class="foot"><span>© 2026 Pharell Jay Jeyakumar</span><nav aria-label="Legal"><a href="../../imprint.html">Impressum</a><a href="../../privacy.html">Datenschutz</a><a href="https://ko-fi.com/pharelljay10" target="_blank" rel="noopener">Ko-fi</a></nav></footer></div></main>
 </div>
-<script src="../../data.js?v=60" defer></script>
-<script src="../../render.js?v=60" defer></script>
-<script src="../../script.js?v=60" defer></script>
+<script src="../../data.js?v=61" defer></script>
+<script src="../../render.js?v=61" defer></script>
+<script src="../../script.js?v=61" defer></script>
 </body>
 </html>
